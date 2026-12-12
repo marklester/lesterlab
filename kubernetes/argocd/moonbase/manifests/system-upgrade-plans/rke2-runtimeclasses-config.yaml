@@ -1,0 +1,9 @@
+# Work around https://github.com/k3s-io/helm-controller/issues/367.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: rke2-runtimeclasses
+  namespace: kube-system
+spec:
+  failurePolicy: retry
+  forceConflicts: false
