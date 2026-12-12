@@ -17,8 +17,9 @@ spec:
         config:
           job:
             kubectlImage:
-              # Keep kubectl within one minor version of the 1.34 API server.
-              tag: v1.35.0
+              registry: registry.k8s.io
+              repository: kubectl
+              tag: v1.37.3
   syncPolicy:
     automated:
       prune: true

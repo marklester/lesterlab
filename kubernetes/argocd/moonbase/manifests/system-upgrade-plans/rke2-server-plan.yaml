@@ -12,5 +12,4 @@ spec:
   serviceAccountName: system-upgrade
   upgrade:
     image: rancher/rke2-upgrade
-  # Follow patches on the installed minor. Advance by one minor at a time.
-  channel: https://update.rke2.io/v1-release/channels/v1.34
+  channel: https://update.rke2.io/v1-release/channels/stable
