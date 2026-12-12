@@ -127,6 +127,26 @@
             registry.home:
               endpoint:
                 - 'http://registry.home'
+    - name: Ensure the RKE2 manifests directory exists
+      ansible.builtin.file:
+        path: /var/lib/rancher/rke2/server/manifests
+        state: directory
+    - name: Configure the RuntimeClasses Helm upgrade workaround
+      ansible.builtin.copy:
+        dest: /var/lib/rancher/rke2/server/manifests/rke2-runtimeclasses-config.yaml
+        owner: root
+        group: root
+        mode: '0644'
+        content: |
+          # Work around https://github.com/k3s-io/helm-controller/issues/367.
+          apiVersion: helm.cattle.io/v1
+          kind: HelmChartConfig
+          metadata:
+            name: rke2-runtimeclasses
+            namespace: kube-system
+          spec:
+            failurePolicy: retry
+            forceConflicts: false
     - name: Enable and start a rke2 server
       ansible.builtin.service:
         name: rke2-server
