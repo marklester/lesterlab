@@ -47,9 +47,11 @@ test('the entry point runs through a projected ConfigMap symlink', async () => {
     const actual = join(directory, 'actual.mjs'), projected = join(directory, 'reconcile.mjs');
     writeFileSync(actual, code);
     symlinkSync(actual, projected);
-    const result = spawnSync(process.execPath, [projected, '--plan'], { encoding: 'utf8',
-      env: { ...process.env, COLLECTIONS_FILE: join(directory, 'not-present.json') } });
-    assert.equal(result.status, 1);
-    assert.match(result.stderr, /not-present\.json/);
+    for (const flags of [[], ['--preserve-symlinks-main']]) {
+      const result = spawnSync(process.execPath, [...flags, projected, '--plan'], { encoding: 'utf8',
+        env: { ...process.env, COLLECTIONS_FILE: join(directory, 'not-present.json') } });
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, /not-present\.json/);
+    }
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
