@@ -7,7 +7,7 @@ data:
   holidays.mjs: |
     import assert from 'node:assert/strict';
     import { readFileSync } from 'node:fs';
-    import { buildDaytimeLineup, auditDaytime, schedulerVersion } from './daytime.mjs';
+    import { buildDaytimeLineup, auditDaytime, auditWinterMix, schedulerVersion } from './daytime.mjs';
 
     const settings = process.env.HOLIDAYS_CONFIG
       ? JSON.parse(readFileSync(process.env.HOLIDAYS_CONFIG, 'utf8')) : {};
@@ -140,6 +140,28 @@ data:
       return programs;
     }
 
+    function winterCollection() {
+      const children = [
+        value('mediaSourceId', 'media_source_id', [sourceId], '=', 'string'),
+        value('type', 'type', ['episode', 'movie']),
+        value('tags', 'tags', ['Winter']),
+      ];
+      if (settings.allowedRatings) {
+        children.push({ type: 'op', op: 'or', children: [
+          { type: 'op', op: 'and', children: [
+            value('type', 'type', ['episode'], '='),
+            value('rating', 'rating', settings.allowedRatings),
+            value('grandparent.title', 'show_title', settings.allowedShows, 'in', 'string'),
+          ] },
+          { type: 'op', op: 'and', children: [
+            value('type', 'type', ['movie'], '='),
+            value('rating', 'rating', settings.allowedMovieRatings),
+          ] },
+        ] });
+      }
+      return { filter: { type: 'op', op: 'and', children } };
+    }
+
     async function main() {
       const now = new Date();
       const date = localDate(now);
@@ -192,8 +214,9 @@ data:
         assert(!settings.movieCollections?.[season] || movie?.filter, `Missing movie collection ${name}`);
         const pool = await collectionPrograms(selected);
         if (movie) pool.push(...await collectionPrograms(movie));
-        checkProgramming({ programs: Object.fromEntries(pool.map(p => [p.uuid, p])) }, season);
-        const plan = buildDaytimeLineup(pool, date, channelName, 7, settings.allowedRatings ? 3 : 7);
+        const winterPool = season === 'Christmas' ? await collectionPrograms(winterCollection()) : [];
+        checkProgramming({ programs: Object.fromEntries([...pool, ...winterPool].map(p => [p.uuid, p])) }, season);
+        const plan = buildDaytimeLineup(pool, date, channelName, 7, settings.allowedRatings ? 3 : 7, winterPool);
         const summary = {
           version: schedulerVersion, channel: channel.number, category: name, date,
           uniquePrograms: plan.programs.length,
@@ -201,6 +224,7 @@ data:
           lineupEntries: plan.lineup.length,
           daytimeRepeats: plan.audit.duplicates.length,
           daytimePrograms: plan.audit.days,
+          winterMix: plan.winterMix,
         };
         console.log(JSON.stringify({ action: 'daytime-preview', ...summary }));
         // Christmas has enough unique content for the full daytime window.
@@ -232,6 +256,7 @@ data:
         const savedPrograms = new Map(Object.entries(saved.programs).map(([id, p]) => [id, p.program || p]));
         const audit = auditDaytime(saved.lineup, savedPrograms, plan.startTime);
         assert.deepEqual(audit, plan.audit);
+        assert.deepEqual(auditWinterMix(saved.lineup, savedPrograms, plan.winterProgramIds), plan.winterMix);
         console.log(JSON.stringify({ action: 'scheduled', ...summary }));
       }
     }
@@ -265,7 +290,7 @@ data:
     import assert from 'node:assert/strict';
     import { createHash } from 'node:crypto';
 
-    export const schedulerVersion = 'daytime-v1';
+    export const schedulerVersion = 'daytime-v2-winter-mix';
     const zone = 'America/New_York';
     const hour = 3600000;
     export function localDate(time) {
@@ -318,8 +343,27 @@ data:
       return { duplicates, days: Object.fromEntries(dates.map(d => [d, seen.get(d).size])) };
     }
 
-    export function buildDaytimeLineup(input, date, seed, days = 7, episodesPerMovie = 3) {
-      const programs = [...new Map(input.filter(p => ['movie', 'episode'].includes(p.type)
+    export function auditWinterMix(lineup, programs, winterProgramIds) {
+      const winter = new Set(winterProgramIds);
+      const mix = { episode: { christmas: 0, winter: 0 }, movie: { christmas: 0, winter: 0 } };
+      for (const entry of lineup) {
+        const p = programs.get(entry.id);
+        assert(p, `Missing program ${entry.id}`);
+        mix[p.type][winter.has(p.uuid) ? 'winter' : 'christmas']++;
+      }
+      for (const count of Object.values(mix)) {
+        count.total = count.christmas + count.winter;
+        count.winterPercent = count.total ? Math.round(1000 * count.winter / count.total) / 10 : 0;
+        assert(count.winter <= Math.floor(count.total / 5), 'Winter exceeds 20% of selections');
+      }
+      return mix;
+    }
+
+    export function buildDaytimeLineup(input, date, seed, days = 7, episodesPerMovie = 3, winterInput = []) {
+      // A Christmas-tagged program remains Christmas even if it is also in Winter.
+      const christmasKeys = new Set(input.map(contentKey));
+      const winterKeys = new Set(winterInput.map(contentKey).filter(key => !christmasKeys.has(key)));
+      const programs = [...new Map([...input, ...winterInput].filter(p => ['movie', 'episode'].includes(p.type)
         && p.state === 'ok' && p.duration > 0).map(p => [contentKey(p), p])).values()];
       assert(programs.length, 'No playable programs');
       // Overnight repeats do not consume the next day's daytime rotation.
@@ -332,6 +376,9 @@ data:
       const lastShow = new Map();
       const ranks = new Map(programs.map(p => [p.uuid, rank(`${seed}:${date}`, contentKey(p))]));
       const lineup = [];
+      const counts = { episode: { total: 0, winter: 0 }, movie: { total: 0, winter: 0 } };
+      const winterDue = type => counts[type].winter < Math.floor((counts[type].total + 1) / 5);
+      const isWinter = p => winterKeys.has(contentKey(p));
       const shortages = [];
       let time = localHour(date, 0);
       const stop = localHour(addDays(date, days), 0);
@@ -342,10 +389,17 @@ data:
         const available = programs.filter(p => overlaps(p).every(w => !w.seen.has(contentKey(p))));
         // A sparse seasonal collection cannot fill 14 hours without repeats.
         // Use the least-recent item only when no unique content remains and report it.
-        const pool = available.length ? available : programs;
+        const withinQuota = list => list.filter(p => !isWinter(p) || winterDue(p.type));
+        const eligible = withinQuota(available);
+        const pool = eligible.length ? eligible : withinQuota(programs);
+        assert(pool.length, 'No Christmas content available within the Winter quota');
         const preferredType = episodeRun >= episodesPerMovie ? 'movie' : 'episode';
         const preferred = pool.filter(p => p.type === preferredType);
-        const candidates = preferred.length ? preferred : pool;
+        const byType = preferred.length ? preferred : pool;
+        // Select one Winter item for every four Christmas items, separately for
+        // movies and episodes. Daytime uniqueness takes priority if a pool runs out.
+        const winter = byType.filter(p => isWinter(p) && winterDue(p.type));
+        const candidates = winter.length ? winter : byType.filter(p => !isWinter(p));
         const score = p => {
           const day = overlaps(p).length > 0;
           const key = contentKey(p);
@@ -360,6 +414,8 @@ data:
           return aa[0] - bb[0] || aa[1] - bb[1] || aa[2].localeCompare(bb[2]);
         });
         const p = candidates[0];
+        counts[p.type].total++;
+        if (isWinter(p)) counts[p.type].winter++;
         const key = contentKey(p);
         for (const w of overlaps(p)) {
           if (w.seen.has(key)) shortages.push({ date: w.date, title: p.title });
@@ -374,7 +430,10 @@ data:
         sequence++;
       }
       const audit = auditDaytime(lineup, new Map(programs.map(p => [p.uuid, p])), localHour(date, 0), days);
-      return { lineup, programs, shortages, audit, startTime: localHour(date, 0), duration: time - localHour(date, 0) };
+      const winterProgramIds = programs.filter(isWinter).map(p => p.uuid);
+      const winterMix = auditWinterMix(lineup, new Map(programs.map(p => [p.uuid, p])), winterProgramIds);
+      return { lineup, programs, shortages, audit, winterProgramIds, winterMix,
+        startTime: localHour(date, 0), duration: time - localHour(date, 0) };
     }
   kids.json: |
     {

@@ -5,7 +5,7 @@ import test from 'node:test';
 const manifest = readFileSync(new URL('../../kubernetes/argocd/main-cluster/manifests/tunarr/tunarr-holidays.configmap.yaml', import.meta.url), 'utf8');
 const moduleText = manifest.split('  daytime.mjs: |\n')[1].split('\n  kids.json: |')[0]
   .split('\n').map(line => line.startsWith('    ') ? line.slice(4) : line).join('\n');
-const { buildDaytimeLineup, auditDaytime, localHour, addDays } = await import(
+const { buildDaytimeLineup, auditDaytime, auditWinterMix, localHour, addDays } = await import(
   `data:text/javascript;base64,${Buffer.from(moduleText).toString('base64')}`);
 const minute = 60000;
 const pool = [
@@ -47,4 +47,39 @@ test('unavailable content is excluded and sparse seasons report unavoidable repe
   const plan = buildDaytimeLineup([pool[0], { ...pool[1], state: 'missing' }], '2026-11-23', 'Kids Holidays', 1);
   assert(plan.audit.duplicates.length > 0);
   assert(plan.lineup.every(p => p.id === pool[0].uuid));
+});
+
+const winterPool = pool.map(p => ({ ...p, uuid: `winter-${p.uuid}`, title: `Winter ${p.title}` }));
+
+test('Winter stays at one in five selections for movies and episodes separately', () => {
+  const plan = buildDaytimeLineup(pool, '2026-12-23', 'Kids Holidays', 7, 3, winterPool);
+  assert.deepEqual(plan.audit.duplicates, []);
+  const programs = new Map(plan.programs.map(p => [p.uuid, p]));
+  const counters = { episode: { total: 0, winter: 0 }, movie: { total: 0, winter: 0 } };
+  for (const entry of plan.lineup) {
+    const p = programs.get(entry.id);
+    const count = counters[p.type];
+    count.total++;
+    if (p.uuid.startsWith('winter-')) count.winter++;
+    assert.equal(count.winter, Math.floor(count.total / 5));
+  }
+  assert.deepEqual(auditWinterMix(plan.lineup, programs, plan.winterProgramIds), plan.winterMix);
+});
+
+test('Christmas titles shared with Winter do not count as Winter additions', () => {
+  const plan = buildDaytimeLineup(pool, '2026-12-23', 'Kids Holidays', 7, 3, [...pool, ...winterPool]);
+  assert(plan.winterProgramIds.every(id => id.startsWith('winter-')));
+  assert(plan.winterMix.episode.winter > 0);
+  assert(plan.winterMix.movie.winter > 0);
+  assert.deepEqual(plan.audit.duplicates, []);
+});
+
+test('missing or sparse Winter content cannot increase its share or force daytime repeats', () => {
+  for (const winter of [[], [winterPool[0]], [{ ...winterPool[0], state: 'missing' }]]) {
+    const plan = buildDaytimeLineup(pool, '2026-12-23', 'Kids Holidays', 7, 3, winter);
+    assert.deepEqual(plan.audit.duplicates, []);
+    for (const count of Object.values(plan.winterMix)) {
+      assert(count.winter <= Math.floor(count.total / 5));
+    }
+  }
 });
