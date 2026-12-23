@@ -36,3 +36,20 @@ test('the deployed collection list matches the repository membership records', (
   }
   assert.deepEqual(deployed, [...expected.values()]);
 });
+
+test('the entry point runs through a projected ConfigMap symlink', async () => {
+  const { mkdtempSync, writeFileSync, symlinkSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { spawnSync } = await import('node:child_process');
+  const directory = mkdtempSync(join(tmpdir(), 'plex-collections-'));
+  try {
+    const actual = join(directory, 'actual.mjs'), projected = join(directory, 'reconcile.mjs');
+    writeFileSync(actual, code);
+    symlinkSync(actual, projected);
+    const result = spawnSync(process.execPath, [projected, '--plan'], { encoding: 'utf8',
+      env: { ...process.env, COLLECTIONS_FILE: join(directory, 'not-present.json') } });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /not-present\.json/);
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});

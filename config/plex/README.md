@@ -31,3 +31,7 @@ The five-minute holiday jobs generate a deterministic seven-day manual lineup,
 protecting 7 a.m.–9 p.m. Eastern from repeats when enough unique seasonal
 content exists. Overnight repeats remain possible. Changes to a collection
 enter the lineup after Tunarr syncs the metadata and the next channel job runs.
+
+The existing Tunarr DVR also enables channel 16, Holiday Movies, mapped from
+device channel `16` to XMLTV channel `C16.103.tunarr.com`. Preserve the other
+channel mappings when adding it to a fresh Plex DVR, then refresh the guide.
