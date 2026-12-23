@@ -75,8 +75,12 @@ test('reconciliation requests full collection tags and syncs metadata without du
     globalThis.fetch = async (url, options) => {
       requests.push([url, options.method]);
       if (url.startsWith('http://plex.test')) {
-        assert.equal(new URL(url).searchParams.get('tagLimit'), '100');
         assert.equal(options.method, 'GET');
+        if (new URL(url).pathname === '/library/sections/1/all') {
+          return new Response(JSON.stringify({ MediaContainer: { Metadata: [movie] } }));
+        }
+        assert.equal(new URL(url).pathname, '/library/metadata/123');
+        assert.equal(new URL(url).searchParams.get('tagLimit'), '100');
         return new Response(JSON.stringify({ MediaContainer: { Metadata: [{ ...movie,
           Collection: ['Kids Movies', 'Christmas', 'Winter'].map(tag => ({ tag })) }] } }));
       }
@@ -86,7 +90,7 @@ test('reconciliation requests full collection tags and syncs metadata without du
     };
     const plan = await reconcile();
     assert.equal(plan.updates.length, 0);
-    assert.equal(requests.length, 2);
+    assert.equal(requests.length, 3);
   } finally {
     globalThis.fetch = originalFetch;
     for (const name of names) {
