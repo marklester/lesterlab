@@ -13,16 +13,19 @@ available, and movies favor those least recently used in the daytime plan.
 Holidays normally selects seven episodes per movie; Kids Holidays selects
 three. If one pool runs out of unique daytime content, the other fills in.
 
-During Christmas, Plex's Winter collection supplies one in five selections,
-counted separately for movies and episodes (program counts, not airtime).
+During Christmas, Plex's Winter collection supplies up to 10% of each
+Eastern calendar day's total airtime. Movies and episodes share one duration
+budget, rather than having separate selection quotas. A normal 24-hour day
+allows 144 Winter minutes; DST days use their actual 23/25-hour lengths.
+Programs crossing midnight charge their actual overlap to each day.
+Whole programs are retained, so an unfillable remainder stays Christmas and
+the Winter share can finish slightly below 10%.
+
 Movies and episodes already in the Christmas pools remain in the Christmas
-portion, even if also tagged Winter. The Winter portion therefore introduces
-additional seasonal variety. Winter episodes on Kids Holidays must pass the
-same approved-show and TV-rating filters; Winter movies must be rated G/PG.
-The share never exceeds 20% of either program type; incomplete groups of five
-and unavailable unique Winter content can leave it slightly below that target.
-Daytime repeat protection takes priority. The script audits both shares again
-after saving the live lineup.
+portion, even if also tagged Winter. Winter episodes on Kids Holidays must
+pass the same approved-show and TV-rating filters; Winter movies must be G/PG.
+Daytime repeat protection remains in force. The script audits each day's
+Winter airtime again after saving the live lineup.
 
 The Christmas pools currently fill every daytime window without repeats.
 Smaller seasonal pools can run out: the preview reports those repeats rather

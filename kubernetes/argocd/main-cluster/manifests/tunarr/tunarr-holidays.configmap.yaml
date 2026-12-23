@@ -256,7 +256,7 @@ data:
         const savedPrograms = new Map(Object.entries(saved.programs).map(([id, p]) => [id, p.program || p]));
         const audit = auditDaytime(saved.lineup, savedPrograms, plan.startTime);
         assert.deepEqual(audit, plan.audit);
-        assert.deepEqual(auditWinterMix(saved.lineup, savedPrograms, plan.winterProgramIds), plan.winterMix);
+        assert.deepEqual(auditWinterMix(saved.lineup, savedPrograms, plan.winterProgramIds, plan.startTime), plan.winterMix);
         console.log(JSON.stringify({ action: 'scheduled', ...summary }));
       }
     }
@@ -290,7 +290,7 @@ data:
     import assert from 'node:assert/strict';
     import { createHash } from 'node:crypto';
 
-    export const schedulerVersion = 'daytime-v2-winter-mix';
+    export const schedulerVersion = 'daytime-v3-daily-winter-airtime';
     const zone = 'America/New_York';
     const hour = 3600000;
     export function localDate(time) {
@@ -343,18 +343,28 @@ data:
       return { duplicates, days: Object.fromEntries(dates.map(d => [d, seen.get(d).size])) };
     }
 
-    export function auditWinterMix(lineup, programs, winterProgramIds) {
+    export function auditWinterMix(lineup, programs, winterProgramIds, startTime, days = 7) {
       const winter = new Set(winterProgramIds);
-      const mix = { episode: { christmas: 0, winter: 0 }, movie: { christmas: 0, winter: 0 } };
+      const dates = Array.from({ length: days }, (_, i) => addDays(localDate(startTime), i));
+      const mix = Object.fromEntries(dates.map(date => [date, {
+        dayMs: localHour(addDays(date, 1), 0) - localHour(date, 0),
+        coveredMs: 0, winterMs: 0,
+      }]));
+      let time = startTime;
       for (const entry of lineup) {
         const p = programs.get(entry.id);
         assert(p, `Missing program ${entry.id}`);
-        mix[p.type][winter.has(p.uuid) ? 'winter' : 'christmas']++;
+        for (const date of dates) {
+          const overlap = Math.max(0, Math.min(time + entry.duration, localHour(addDays(date, 1), 0))
+            - Math.max(time, localHour(date, 0)));
+          mix[date].coveredMs += overlap;
+          if (winter.has(p.uuid)) mix[date].winterMs += overlap;
+        }
+        time += entry.duration;
       }
       for (const count of Object.values(mix)) {
-        count.total = count.christmas + count.winter;
-        count.winterPercent = count.total ? Math.round(1000 * count.winter / count.total) / 10 : 0;
-        assert(count.winter <= Math.floor(count.total / 5), 'Winter exceeds 20% of selections');
+        count.winterPercent = Math.round(1000 * count.winterMs / count.dayMs) / 10;
+        assert(count.winterMs <= count.dayMs / 10, 'Winter exceeds 10% of daily airtime');
       }
       return mix;
     }
@@ -376,8 +386,18 @@ data:
       const lastShow = new Map();
       const ranks = new Map(programs.map(p => [p.uuid, rank(`${seed}:${date}`, contentKey(p))]));
       const lineup = [];
-      const counts = { episode: { total: 0, winter: 0 }, movie: { total: 0, winter: 0 } };
-      const winterDue = type => counts[type].winter < Math.floor((counts[type].total + 1) / 5);
+      const calendar = windows.map(w => ({
+        start: localHour(w.date, 0), end: localHour(addDays(w.date, 1), 0), winterMs: 0,
+      }));
+      const portions = p => calendar.map(day => ({ day, duration: Math.max(0,
+        Math.min(time + p.duration, day.end) - Math.max(time, day.start))
+      })).filter(part => part.duration > 0);
+      const fitsWinterBudget = p => portions(p).every(({ day, duration }) =>
+        day.winterMs + duration <= (day.end - day.start) / 10);
+      // A small look-ahead spreads additions through the day. Movies and
+      // episodes share the same daily duration budget, including midnight overlaps.
+      const winterDue = p => portions(p).some(({ day }) => day.winterMs <
+        Math.min(day.end - day.start, Math.max(0, time - day.start) + 2 * hour) / 10);
       const isWinter = p => winterKeys.has(contentKey(p));
       const shortages = [];
       let time = localHour(date, 0);
@@ -389,17 +409,18 @@ data:
         const available = programs.filter(p => overlaps(p).every(w => !w.seen.has(contentKey(p))));
         // A sparse seasonal collection cannot fill 14 hours without repeats.
         // Use the least-recent item only when no unique content remains and report it.
-        const withinQuota = list => list.filter(p => !isWinter(p) || winterDue(p.type));
+        const withinQuota = list => list.filter(p => !isWinter(p) || fitsWinterBudget(p));
         const eligible = withinQuota(available);
         const pool = eligible.length ? eligible : withinQuota(programs);
         assert(pool.length, 'No Christmas content available within the Winter quota');
         const preferredType = episodeRun >= episodesPerMovie ? 'movie' : 'episode';
         const preferred = pool.filter(p => p.type === preferredType);
         const byType = preferred.length ? preferred : pool;
-        // Select one Winter item for every four Christmas items, separately for
-        // movies and episodes. Daytime uniqueness takes priority if a pool runs out.
-        const winter = byType.filter(p => isWinter(p) && winterDue(p.type));
-        const candidates = winter.length ? winter : byType.filter(p => !isWinter(p));
+        // Whole Winter programs may fill at most 10% of each Eastern calendar day.
+        // If the remaining budget is too short, keep playing Christmas content.
+        const winter = byType.filter(p => isWinter(p) && winterDue(p));
+        const christmas = byType.filter(p => !isWinter(p));
+        const candidates = winter.length ? winter : christmas.length ? christmas : byType;
         const score = p => {
           const day = overlaps(p).length > 0;
           const key = contentKey(p);
@@ -414,8 +435,9 @@ data:
           return aa[0] - bb[0] || aa[1] - bb[1] || aa[2].localeCompare(bb[2]);
         });
         const p = candidates[0];
-        counts[p.type].total++;
-        if (isWinter(p)) counts[p.type].winter++;
+        if (isWinter(p)) {
+          for (const { day, duration } of portions(p)) day.winterMs += duration;
+        }
         const key = contentKey(p);
         for (const w of overlaps(p)) {
           if (w.seen.has(key)) shortages.push({ date: w.date, title: p.title });
@@ -431,7 +453,7 @@ data:
       }
       const audit = auditDaytime(lineup, new Map(programs.map(p => [p.uuid, p])), localHour(date, 0), days);
       const winterProgramIds = programs.filter(isWinter).map(p => p.uuid);
-      const winterMix = auditWinterMix(lineup, new Map(programs.map(p => [p.uuid, p])), winterProgramIds);
+      const winterMix = auditWinterMix(lineup, new Map(programs.map(p => [p.uuid, p])), winterProgramIds, localHour(date, 0), days);
       return { lineup, programs, shortages, audit, winterProgramIds, winterMix,
         startTime: localHour(date, 0), duration: time - localHour(date, 0) };
     }

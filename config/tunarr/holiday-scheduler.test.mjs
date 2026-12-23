@@ -51,26 +51,22 @@ test('unavailable content is excluded and sparse seasons report unavoidable repe
 
 const winterPool = pool.map(p => ({ ...p, uuid: `winter-${p.uuid}`, title: `Winter ${p.title}` }));
 
-test('Winter stays at one in five selections for movies and episodes separately', () => {
+test('Winter movies and episodes share a 10% airtime budget for each day', () => {
   const plan = buildDaytimeLineup(pool, '2026-12-23', 'Kids Holidays', 7, 3, winterPool);
   assert.deepEqual(plan.audit.duplicates, []);
   const programs = new Map(plan.programs.map(p => [p.uuid, p]));
-  const counters = { episode: { total: 0, winter: 0 }, movie: { total: 0, winter: 0 } };
-  for (const entry of plan.lineup) {
-    const p = programs.get(entry.id);
-    const count = counters[p.type];
-    count.total++;
-    if (p.uuid.startsWith('winter-')) count.winter++;
-    assert.equal(count.winter, Math.floor(count.total / 5));
+  assert.deepEqual(auditWinterMix(plan.lineup, programs, plan.winterProgramIds, plan.startTime), plan.winterMix);
+  for (const count of Object.values(plan.winterMix)) {
+    assert.equal(count.coveredMs, count.dayMs);
+    assert(count.winterMs > 0);
+    assert(count.winterMs <= count.dayMs / 10);
   }
-  assert.deepEqual(auditWinterMix(plan.lineup, programs, plan.winterProgramIds), plan.winterMix);
 });
 
 test('Christmas titles shared with Winter do not count as Winter additions', () => {
   const plan = buildDaytimeLineup(pool, '2026-12-23', 'Kids Holidays', 7, 3, [...pool, ...winterPool]);
   assert(plan.winterProgramIds.every(id => id.startsWith('winter-')));
-  assert(plan.winterMix.episode.winter > 0);
-  assert(plan.winterMix.movie.winter > 0);
+  assert(Object.values(plan.winterMix).every(day => day.winterMs > 0));
   assert.deepEqual(plan.audit.duplicates, []);
 });
 
@@ -79,7 +75,32 @@ test('missing or sparse Winter content cannot increase its share or force daytim
     const plan = buildDaytimeLineup(pool, '2026-12-23', 'Kids Holidays', 7, 3, winter);
     assert.deepEqual(plan.audit.duplicates, []);
     for (const count of Object.values(plan.winterMix)) {
-      assert(count.winter <= Math.floor(count.total / 5));
+      assert(count.winterMs <= count.dayMs / 10);
     }
   }
+});
+
+test('the daily budget uses actual 23/25-hour days across DST', () => {
+  for (const [date, hours] of [['2026-03-08', 23], ['2026-11-01', 25]]) {
+    const plan = buildDaytimeLineup(pool, date, 'Kids Holidays', 2, 3, winterPool);
+    assert.equal(plan.winterMix[date].dayMs, hours * 60 * minute);
+    assert.deepEqual(plan.audit.duplicates, []);
+    for (const count of Object.values(plan.winterMix)) assert(count.winterMs <= count.dayMs / 10);
+  }
+});
+
+test('a Winter movie crossing midnight is charged to both days', () => {
+  const programs = new Map([['winter', { uuid: 'winter', type: 'movie' }], ['christmas', { uuid: 'christmas', type: 'movie' }]]);
+  const start = localHour('2026-12-23', 0);
+  const mix = auditWinterMix([
+    { id: 'christmas', duration: 23 * 60 * minute },
+    { id: 'winter', duration: 120 * minute },
+    { id: 'christmas', duration: 23 * 60 * minute },
+  ], programs, ['winter'], start, 2);
+  assert.equal(mix['2026-12-23'].winterMs, 60 * minute);
+  assert.equal(mix['2026-12-24'].winterMs, 60 * minute);
+  assert.equal(mix['2026-12-23'].coveredMs, 24 * 60 * minute);
+  assert.equal(mix['2026-12-24'].coveredMs, 24 * 60 * minute);
+  assert.throws(() => auditWinterMix([{ id: 'winter', duration: 145 * minute }], programs,
+    ['winter'], start, 1), /10% of daily airtime/);
 });
