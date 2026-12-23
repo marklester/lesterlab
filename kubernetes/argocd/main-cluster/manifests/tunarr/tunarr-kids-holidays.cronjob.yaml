@@ -4,7 +4,7 @@ metadata:
   name: tunarr-kids-holidays
   namespace: tunarr
 spec:
-  schedule: "0 * * * *"
+  schedule: "*/5 * * * *"
   timeZone: America/New_York
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 3600

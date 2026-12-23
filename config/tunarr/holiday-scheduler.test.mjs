@@ -104,3 +104,13 @@ test('a Winter movie crossing midnight is charged to both days', () => {
   assert.throws(() => auditWinterMix([{ id: 'winter', duration: 145 * minute }], programs,
     ['winter'], start, 1), /10% of daily airtime/);
 });
+
+test('the movie-only channel has no daytime repeats and keeps the shared Winter airtime cap', () => {
+  const movies = Array.from({ length: 19 }, (_, i) => ({ uuid: `movie-${i}`, type: 'movie',
+    title: `Movie ${i}`, year: 2020, state: 'ok', duration: (85 + i * 3) * minute }));
+  const winter = movies.slice(0, 3).map(p => ({ ...p, uuid: `winter-${p.uuid}`, title: `Winter ${p.title}` }));
+  const plan = buildDaytimeLineup(movies, '2026-12-23', 'Holiday Movies', 7, 0, winter);
+  assert(plan.programs.every(p => p.type === 'movie'));
+  assert.deepEqual(plan.audit.duplicates, []);
+  for (const day of Object.values(plan.winterMix)) assert(day.winterMs <= day.dayMs / 10);
+});

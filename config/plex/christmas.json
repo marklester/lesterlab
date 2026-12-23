@@ -129,6 +129,30 @@
         "imdb://tt38773219",
         "tmdb://1567605"
       ]
+    },
+    {
+      "title": "Klaus",
+      "year": 2019,
+      "guids": [
+        "tmdb://508965",
+        "imdb://tt4729430"
+      ]
+    },
+    {
+      "title": "Jingle All the Way",
+      "year": 1996,
+      "guids": [
+        "tmdb://9279",
+        "imdb://tt0116705"
+      ]
+    },
+    {
+      "title": "Christmas with the Kranks",
+      "year": 2004,
+      "guids": [
+        "tmdb://13673",
+        "imdb://tt0388419"
+      ]
     }
   ]
 }

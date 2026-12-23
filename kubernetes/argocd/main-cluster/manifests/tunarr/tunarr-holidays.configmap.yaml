@@ -15,7 +15,7 @@ data:
     const channelNumber = settings.channelNumber || 14;
     const zone = 'America/New_York';
     const base = (process.env.TUNARR_URL || 'http://tunarr.tunarr.svc.cluster.local').replace(/\/$/, '') + '/api';
-    const channelId = 'd5a8e869-3b41-4cd5-b2bf-370fe6ea450e';
+    const channelId = settings.channelId || 'd5a8e869-3b41-4cd5-b2bf-370fe6ea450e';
     const sourceId = '6d9f2dfd-27e2-4590-888f-aa2d73c0cae3';
 
     function localDate(now) {
@@ -71,6 +71,7 @@ data:
         assert.equal(p.mediaSourceId, sourceId, `Wrong source for ${p.title}`);
         assert.equal(p.state, 'ok', `Unavailable program: ${p.title}`);
         assert(['movie', 'episode'].includes(p.type), `Unexpected program type: ${p.type}`);
+        if (settings.movieOnly) assert.equal(p.type, 'movie', 'Movie channel contains an episode');
         if (settings.allowedRatings) {
           if (p.type === 'episode') {
             assert(settings.allowedRatings.includes(p.rating || p.show?.rating), `Unapproved rating for ${p.title}`);
@@ -143,7 +144,7 @@ data:
     function winterCollection() {
       const children = [
         value('mediaSourceId', 'media_source_id', [sourceId], '=', 'string'),
-        value('type', 'type', ['episode', 'movie']),
+        value('type', 'type', settings.movieOnly ? ['movie'] : ['episode', 'movie']),
         value('tags', 'tags', ['Winter']),
       ];
       if (settings.allowedRatings) {
@@ -162,13 +163,25 @@ data:
       return { filter: { type: 'op', op: 'and', children } };
     }
 
+    function seasonalCollection(season, collections) {
+      const name = settings.collections?.[season] || season;
+      if (!settings.movieOnly) return collections.find(c => c.name === name);
+      const children = [
+        value('mediaSourceId', 'media_source_id', [sourceId], '=', 'string'),
+        value('type', 'type', ['movie'], '='),
+      ];
+      const tag = settings.movieTags?.[season];
+      if (tag) children.push(value('tags', 'tags', [tag]));
+      return { name, filter: { type: 'op', op: 'and', children }, filterString: sourceId };
+    }
+
     async function main() {
       const now = new Date();
       const date = localDate(now);
       let collections = await api('/smart_collections');
       if (!process.argv.includes('--plan') && !process.argv.includes('--preview-all')) collections = await ensureKidsCollections(collections);
       const desiredName = settings.collections?.[category(date)] || category(date);
-      const collection = collections.find(c => c.name === desiredName);
+      const collection = seasonalCollection(category(date), collections);
       assert(collection?.filter, `Missing smart collection ${category(date)}`);
       assert(collection.filterString?.includes(sourceId), 'Collection is not scoped to Plex In Cluster');
       const movieCollection = settings.movieCollections?.[category(date)]
@@ -194,20 +207,20 @@ data:
             duration: 0, groupTitle: 'tunarr', guideMinimumDuration: 30000,
             disableFillerOverlay: false, stealth: false, streamMode: 'hls',
             transcodeConfigId: profile.id, subtitlesEnabled: false,
-            icon: { path: '', width: 0, duration: 0, position: 'bottom-right' },
+            icon: { path: settings.icon || '', width: settings.icon ? 250 : 0, duration: 0, position: 'bottom-right' },
             offline: { picture: '', soundtrack: '', mode: 'pic' },
           },
         };
         console.log(JSON.stringify({ action: 'create-channel', payload }));
-        if (process.argv.includes('--plan')) return;
-        channel = await api('/channels', 'POST', payload);
+        channel = process.argv.includes('--plan') || process.argv.includes('--preview-all')
+          ? payload.channel : await api('/channels', 'POST', payload);
       }
       const seasons = process.argv.includes('--preview-all')
         ? ['Sitcoms', 'Summer', 'Back to School', 'Halloween', 'Thanksgiving', 'Christmas']
         : [category(date)];
       for (const season of seasons) {
         const name = settings.collections?.[season] || season;
-        const selected = collections.find(c => c.name === name);
+        const selected = seasonalCollection(season, collections);
         assert(selected?.filter, `Missing collection ${name}`);
         const movie = settings.movieCollections?.[season]
           ? collections.find(c => c.name === `${name} Movies`) : null;
@@ -216,7 +229,7 @@ data:
         if (movie) pool.push(...await collectionPrograms(movie));
         const winterPool = season === 'Christmas' ? await collectionPrograms(winterCollection()) : [];
         checkProgramming({ programs: Object.fromEntries([...pool, ...winterPool].map(p => [p.uuid, p])) }, season);
-        const plan = buildDaytimeLineup(pool, date, channelName, 7, settings.allowedRatings ? 3 : 7, winterPool);
+        const plan = buildDaytimeLineup(pool, date, channelName, 7, settings.movieOnly ? 0 : settings.allowedRatings ? 3 : 7, winterPool);
         const summary = {
           version: schedulerVersion, channel: channel.number, category: name, date,
           uniquePrograms: plan.programs.length,
@@ -488,4 +501,17 @@ data:
         "Dora's Thanksgiving Day Parade",
         "Recess S01E21E22 - Rainy Days / The Great Can Drive"
       ]
+    }
+  movies.json: |
+    {
+      "channelName": "Holiday Movies",
+      "channelNumber": 16,
+      "channelId": "11ff9cdb-6a14-41f5-8864-5a490bc736cb",
+      "movieOnly": true,
+      "icon": "https://raw.githubusercontent.com/marklester/lesterlab/master/images/tunarr/holidays.png",
+      "movieTags": {
+        "Summer": "Summer Movies",
+        "Halloween": "Halloween",
+        "Christmas": "Christmas"
+      }
     }

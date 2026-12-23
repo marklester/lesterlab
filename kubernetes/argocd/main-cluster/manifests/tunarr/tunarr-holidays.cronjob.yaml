@@ -4,8 +4,8 @@ metadata:
   name: tunarr-holidays
   namespace: tunarr
 spec:
-  # Check hourly for recovery after downtime; regenerate only once per local day.
-  schedule: "0 * * * *"
+  # Pick up collection imports promptly; identical lineups are left untouched.
+  schedule: "*/5 * * * *"
   timeZone: America/New_York
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 3600
