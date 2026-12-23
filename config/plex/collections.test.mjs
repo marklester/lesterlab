@@ -4,7 +4,7 @@ import test from 'node:test';
 const text = readFileSync(new URL('../../kubernetes/argocd/main-cluster/manifests/plex/plex-collections.configmap.yaml', import.meta.url), 'utf8');
 const code = text.split('  reconcile.mjs: |\n')[1].split('\n  collections.json: |')[0]
   .split('\n').map(l => l.startsWith('    ') ? l.slice(4) : l).join('\n');
-const { planUpdates } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
+const { planUpdates, main: reconcile } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
 const desired = [{ title: 'Klaus', guids: ['tmdb://508965'], collections: ['Christmas', 'Winter'] }];
 const movie = { type: 'movie', ratingKey: '123', title: 'Klaus', Guid: [{ id: 'tmdb://508965' }],
   Media: [{ Part: [{}] }], Collection: [{ tag: 'Kids Movies' }] };
@@ -54,4 +54,44 @@ test('the entry point runs through a projected ConfigMap symlink', async () => {
       assert.match(result.stderr, /not-present\.json/);
     }
   } finally { rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('reconciliation requests full collection tags and syncs metadata without duplicate writes', async () => {
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const directory = mkdtempSync(join(tmpdir(), 'plex-collections-api-'));
+  const names = ['COLLECTIONS_FILE', 'PLEX_PREFERENCES', 'PLEX_URL', 'TUNARR_URL'];
+  const previous = Object.fromEntries(names.map(k => [k, process.env[k]]));
+  const originalFetch = globalThis.fetch;
+  const requests = [];
+  try {
+    process.env.COLLECTIONS_FILE = join(directory, 'collections.json');
+    process.env.PLEX_PREFERENCES = join(directory, 'Preferences.xml');
+    process.env.PLEX_URL = 'http://plex.test';
+    process.env.TUNARR_URL = 'http://tunarr.test';
+    writeFileSync(process.env.COLLECTIONS_FILE, JSON.stringify(desired));
+    writeFileSync(process.env.PLEX_PREFERENCES, '<Preferences PlexOnlineToken="test-credential"/>');
+    globalThis.fetch = async (url, options) => {
+      requests.push([url, options.method]);
+      if (url.startsWith('http://plex.test')) {
+        assert.equal(new URL(url).searchParams.get('tagLimit'), '100');
+        assert.equal(options.method, 'GET');
+        return new Response(JSON.stringify({ MediaContainer: { Metadata: [{ ...movie,
+          Collection: ['Kids Movies', 'Christmas', 'Winter'].map(tag => ({ tag })) }] } }));
+      }
+      assert.equal(url, 'http://tunarr.test/api/tasks/SyncCollectionsTask/run?background=false');
+      assert.equal(options.method, 'POST');
+      return new Response('');
+    };
+    const plan = await reconcile();
+    assert.equal(plan.updates.length, 0);
+    assert.equal(requests.length, 2);
+  } finally {
+    globalThis.fetch = originalFetch;
+    for (const name of names) {
+      if (previous[name] === undefined) delete process.env[name]; else process.env[name] = previous[name];
+    }
+    rmSync(directory, { recursive: true, force: true });
+  }
 });

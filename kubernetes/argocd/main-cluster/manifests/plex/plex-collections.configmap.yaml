@@ -41,7 +41,7 @@ data:
         const text = await response.text();
         return text ? JSON.parse(text) : null;
       };
-      const library = await request(plex, '/library/sections/1/all?type=1&includeGuids=1&includeCollections=1', 'GET', true);
+      const library = await request(plex, '/library/sections/1/all?type=1&includeGuids=1&includeCollections=1&tagLimit=100', 'GET', true);
       const plan = planUpdates(library.MediaContainer.Metadata || [], desired);
       console.log(JSON.stringify({ action: 'collection-plan', updates: plan.updates.map(u => u.title), pending: plan.pending }));
       if (process.argv.includes('--plan')) return plan;
@@ -51,7 +51,7 @@ data:
         await request(plex, `/library/sections/1/all?${args}`, 'PUT', true);
       }
       if (plan.updates.length) {
-        const saved = await request(plex, '/library/sections/1/all?type=1&includeGuids=1&includeCollections=1', 'GET', true);
+        const saved = await request(plex, '/library/sections/1/all?type=1&includeGuids=1&includeCollections=1&tagLimit=100', 'GET', true);
         assert.equal(planUpdates(saved.MediaContainer.Metadata || [], desired).updates.length, 0, 'Plex collection update did not persist');
       }
       // Also retry metadata sync after a previous run updated Plex but failed here.
