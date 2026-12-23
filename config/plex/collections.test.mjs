@@ -84,13 +84,26 @@ test('reconciliation requests full collection tags and syncs metadata without du
         return new Response(JSON.stringify({ MediaContainer: { Metadata: [{ ...movie,
           Collection: ['Kids Movies', 'Christmas', 'Winter'].map(tag => ({ tag })) }] } }));
       }
+      if (url === 'http://tunarr.test/api/media-sources') {
+        assert.equal(options.method, 'GET');
+        return new Response(JSON.stringify([{ id: 'source', name: 'Plex In Cluster',
+          libraries: [{ id: 'movies', name: 'Movies', enabled: true }] }]));
+      }
+      if (url.endsWith('/libraries/movies/scan')) {
+        assert.equal(options.method, 'POST');
+        return new Response('', { status: 202 });
+      }
+      if (url.endsWith('/source/movies/status')) {
+        assert.equal(options.method, 'GET');
+        return new Response(JSON.stringify({ state: 'not_scanning' }));
+      }
       assert.equal(url, 'http://tunarr.test/api/tasks/SyncCollectionsTask/run?background=false');
       assert.equal(options.method, 'POST');
       return new Response('');
     };
     const plan = await reconcile();
     assert.equal(plan.updates.length, 0);
-    assert.equal(requests.length, 3);
+    assert.equal(requests.length, 6);
   } finally {
     globalThis.fetch = originalFetch;
     for (const name of names) {

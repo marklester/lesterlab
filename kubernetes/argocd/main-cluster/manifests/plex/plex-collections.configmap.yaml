@@ -69,6 +69,20 @@ data:
       // Also retry metadata sync after a previous run updated Plex but failed here.
       {
         const tunarr = (process.env.TUNARR_URL || 'http://tunarr.tunarr.svc.cluster.local').replace(/\/$/, '');
+        const sources = await request(tunarr, '/api/media-sources');
+        const source = sources.find(s => s.name === 'Plex In Cluster');
+        const movies = source?.libraries.find(l => l.name === 'Movies' && l.enabled);
+        assert(source && movies, 'Tunarr Plex In Cluster Movies library is unavailable');
+        // Collection sync alone cannot discover a movie that Tunarr has never scanned.
+        // The normal incremental scan picks up new imports without forcing file probes.
+        await request(tunarr, `/api/media-sources/${source.id}/libraries/${movies.id}/scan`, 'POST');
+        const deadline = Date.now() + 180000;
+        while (true) {
+          const progress = await request(tunarr, `/api/media-sources/${source.id}/${movies.id}/status`);
+          if (progress.state === 'not_scanning') break;
+          assert(Date.now() < deadline, 'Timed out waiting for the Tunarr Movies scan');
+          await new Promise(resolve => setTimeout(resolve, 2000));
+        }
         await request(tunarr, '/api/tasks/SyncCollectionsTask/run?background=false', 'POST');
         console.log(JSON.stringify({ action: 'collections-updated', count: plan.updates.length }));
       }

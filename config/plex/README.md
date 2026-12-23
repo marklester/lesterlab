@@ -13,7 +13,8 @@ Update that ConfigMap's `collections.json` together with the membership files;
 `node --test config/plex/collections.test.mjs` verifies they agree.
 The job reads Plex's existing credential from the config PVC mounted read-only;
 no credential is embedded in the manifests. Radarr already notifies Plex on
-import. After applying memberships, the job syncs Tunarr's collection metadata,
+import. After applying memberships, the job incrementally scans Tunarr's Movies
+library, waits for completion, and syncs its collection metadata,
 and the five-minute channel jobs pick up the updated catalog automatically.
 
 `winter-movies.json` and `winter-tv.json` record the Winter collections.
