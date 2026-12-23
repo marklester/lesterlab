@@ -1,0 +1,1606 @@
+{
+  "library": "TV Shows",
+  "collection": "Winter",
+  "type": "episode",
+  "members": [
+    {
+      "title": "That's Snow Ghost",
+      "show": "Scooby-Doo, Where Are You!",
+      "season": 1,
+      "episode": 17,
+      "guids": [
+        "imdb://tt0907043",
+        "tmdb://50546",
+        "tvdb://277846"
+      ]
+    },
+    {
+      "title": "A Scary Night With a Snow Beast Fright",
+      "show": "Scooby-Doo, Where Are You!",
+      "season": 3,
+      "episode": 3,
+      "guids": [
+        "tmdb://50530",
+        "tvdb://8784289"
+      ]
+    },
+    {
+      "title": "The Red Dot",
+      "show": "Seinfeld",
+      "season": 3,
+      "episode": 12,
+      "guids": [
+        "imdb://tt0697765",
+        "tmdb://63132",
+        "tvdb://304088"
+      ]
+    },
+    {
+      "title": "Christmas with the Joker",
+      "show": "Batman: The Animated Series",
+      "season": 1,
+      "episode": 38,
+      "guids": [
+        "imdb://tt0519578",
+        "tmdb://987941",
+        "tvdb://184983"
+      ]
+    },
+    {
+      "title": "The Pick",
+      "show": "Seinfeld",
+      "season": 4,
+      "episode": 13,
+      "guids": [
+        "imdb://tt0697752",
+        "tmdb://63156",
+        "tvdb://304112"
+      ]
+    },
+    {
+      "title": "Ski Bunny Blues",
+      "show": "Sailor Moon",
+      "season": 1,
+      "episode": 38,
+      "guids": [
+        "imdb://tt0526460",
+        "tmdb://992334",
+        "tvdb://286909"
+      ]
+    },
+    {
+      "title": "Miracle on Third or Fourth Street",
+      "show": "Frasier",
+      "season": 1,
+      "episode": 12,
+      "guids": [
+        "imdb://tt0582453",
+        "tmdb://249410",
+        "tvdb://259989"
+      ]
+    },
+    {
+      "title": "The Race",
+      "show": "Seinfeld",
+      "season": 6,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0697763",
+        "tmdb://63199",
+        "tvdb://304155"
+      ]
+    },
+    {
+      "title": "The One with Phoebe's Dad",
+      "show": "Friends",
+      "season": 2,
+      "episode": 9,
+      "guids": [
+        "imdb://tt0583537",
+        "tmdb://86230",
+        "tvdb://303853"
+      ]
+    },
+    {
+      "title": "Frasier Grinch",
+      "show": "Frasier",
+      "season": 3,
+      "episode": 9,
+      "guids": [
+        "imdb://tt0582405",
+        "tmdb://249535",
+        "tvdb://260034"
+      ]
+    },
+    {
+      "title": "The One Where Rachel Quits",
+      "show": "Friends",
+      "season": 3,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0583474",
+        "tmdb://86334",
+        "tvdb://303878"
+      ]
+    },
+    {
+      "title": "Holiday Special",
+      "show": "The Magic School Bus",
+      "season": 3,
+      "episode": 13,
+      "guids": [
+        "imdb://tt0639566",
+        "tvdb://45319"
+      ]
+    },
+    {
+      "title": "The One Without the Ski Trip",
+      "show": "Friends",
+      "season": 3,
+      "episode": 17,
+      "guids": [
+        "imdb://tt0583495",
+        "tmdb://86358",
+        "tvdb://303885"
+      ]
+    },
+    {
+      "title": "Snowdown",
+      "show": "Dexter's Laboratory",
+      "season": 2,
+      "episode": 23,
+      "guids": [
+        "imdb://tt0968715",
+        "tmdb://288246",
+        "tvdb://268767"
+      ]
+    },
+    {
+      "title": "Perspectives on Christmas",
+      "show": "Frasier",
+      "season": 5,
+      "episode": 9,
+      "guids": [
+        "imdb://tt0582473",
+        "tmdb://249592",
+        "tvdb://260082"
+      ]
+    },
+    {
+      "title": "The One with the Girl from Poughkeepsie",
+      "show": "Friends",
+      "season": 4,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0583611",
+        "tmdb://86408",
+        "tvdb://303903"
+      ]
+    },
+    {
+      "title": "The Strike",
+      "show": "Seinfeld",
+      "season": 9,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0697790",
+        "tmdb://63270",
+        "tvdb://304225"
+      ]
+    },
+    {
+      "title": "The Ski Lodge",
+      "show": "Frasier",
+      "season": 5,
+      "episode": 14,
+      "guids": [
+        "imdb://tt0582556",
+        "tmdb://249618",
+        "tvdb://260087"
+      ]
+    },
+    {
+      "title": "Holiday Hi-Jynx",
+      "show": "Pok\u00e9mon",
+      "season": 1,
+      "episode": 69,
+      "guids": [
+        "imdb://tt0761093",
+        "tmdb://984038",
+        "tvdb://208382"
+      ]
+    },
+    {
+      "title": "Snow Way Out!",
+      "show": "Pok\u00e9mon",
+      "season": 1,
+      "episode": 70,
+      "guids": [
+        "imdb://tt1789472",
+        "tmdb://984039",
+        "tvdb://208383"
+      ]
+    },
+    {
+      "title": "Pretty, Pretty Dresses",
+      "show": "King of the Hill",
+      "season": 3,
+      "episode": 9,
+      "guids": [
+        "imdb://tt0620291",
+        "tmdb://147747",
+        "tvdb://131885"
+      ]
+    },
+    {
+      "title": "Merry Christmas, Mrs. Moskowitz",
+      "show": "Frasier",
+      "season": 6,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0582452",
+        "tmdb://249487",
+        "tvdb://260107"
+      ]
+    },
+    {
+      "title": "The One with the Inappropriate Sister",
+      "show": "Friends",
+      "season": 5,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0583617",
+        "tmdb://86553",
+        "tvdb://303927"
+      ]
+    },
+    {
+      "title": "Pikachu's Winter Vacation (Christmas Night and Kanga Games)",
+      "show": "Pok\u00e9mon Chronicles",
+      "season": 1,
+      "episode": 22,
+      "guids": [
+        "tvdb://5564379"
+      ]
+    },
+    {
+      "title": "Recess S02E19 - Yes, Mikey, Santa Does Shave",
+      "show": "Recess",
+      "season": 2,
+      "episode": 19,
+      "guids": [
+        "imdb://tt0684067",
+        "tvdb://60036"
+      ]
+    },
+    {
+      "title": "The Fight Before Christmas (2)",
+      "show": "Frasier",
+      "season": 7,
+      "episode": 11,
+      "guids": [
+        "imdb://tt0582526",
+        "tmdb://249657",
+        "tvdb://260132"
+      ]
+    },
+    {
+      "title": "The One with the Routine",
+      "show": "Friends",
+      "season": 6,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0583641",
+        "tmdb://86836",
+        "tvdb://303951"
+      ]
+    },
+    {
+      "title": "Futurama.S02E08.1080p.WEBRip.x265-RARBG",
+      "show": "Futurama",
+      "season": 2,
+      "episode": 8,
+      "guids": [
+        "imdb://tt0584465",
+        "tmdb://35022",
+        "tvdb://131190"
+      ]
+    },
+    {
+      "title": "Pikachu's Winter Vacation 2",
+      "show": "Pok\u00e9mon",
+      "season": 0,
+      "episode": 37,
+      "guids": [
+        "tmdb://1098550",
+        "tvdb://4231614"
+      ]
+    },
+    {
+      "title": "Hank's Bad Hair Day",
+      "show": "King of the Hill",
+      "season": 4,
+      "episode": 19,
+      "guids": [
+        "imdb://tt0620231",
+        "tmdb://147810",
+        "tvdb://131920"
+      ]
+    },
+    {
+      "title": "Mary Christmas",
+      "show": "Frasier",
+      "season": 8,
+      "episode": 8,
+      "guids": [
+        "imdb://tt0582450",
+        "tmdb://249836",
+        "tvdb://260153"
+      ]
+    },
+    {
+      "title": "The One with the Holiday Armadillo",
+      "show": "Friends",
+      "season": 7,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0583613",
+        "tmdb://87025",
+        "tvdb://303976"
+      ]
+    },
+    {
+      "title": "Love and War and Snow",
+      "show": "Gilmore Girls",
+      "season": 1,
+      "episode": 8,
+      "guids": [
+        "imdb://tt0588166",
+        "tmdb://331109",
+        "tvdb://200278"
+      ]
+    },
+    {
+      "title": "'Twas the Nut Before Christmas",
+      "show": "King of the Hill",
+      "season": 5,
+      "episode": 8,
+      "guids": [
+        "imdb://tt0620188",
+        "tmdb://147849",
+        "tvdb://131933"
+      ]
+    },
+    {
+      "title": "All I Want for Christmas Is My Dead Uncle's Cash (a.k.a. Silent Night, Holy Crap)",
+      "show": "Yes, Dear",
+      "season": 1,
+      "episode": 11,
+      "guids": [
+        "imdb://tt0751700",
+        "tmdb://332748",
+        "tvdb://83642"
+      ]
+    },
+    {
+      "title": "Forgiveness and Stuff",
+      "show": "Gilmore Girls",
+      "season": 1,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0588141",
+        "tmdb://331107",
+        "tvdb://200280"
+      ]
+    },
+    {
+      "title": "Fa, La, La, La, Ed",
+      "show": "Ed, Edd n Eddy",
+      "season": 2,
+      "episode": 25,
+      "guids": [
+        "tmdb://34481",
+        "tvdb://245365"
+      ]
+    },
+    {
+      "title": "Pikachu's Winter Vacation (Delibird's Dilemma and Snorlax Snowman)",
+      "show": "Pok\u00e9mon Chronicles",
+      "season": 1,
+      "episode": 4,
+      "guids": [
+        "tvdb://5564361"
+      ]
+    },
+    {
+      "title": "Recess Christmas: Miracle on Third Street",
+      "show": "Recess",
+      "season": 0,
+      "episode": 2,
+      "guids": [
+        "tmdb://79005",
+        "tvdb://4155830"
+      ]
+    },
+    {
+      "title": "My Own Personal Jesus",
+      "show": "Scrubs",
+      "season": 1,
+      "episode": 11,
+      "guids": [
+        "imdb://tt0696619",
+        "tmdb://6992267",
+        "tvdb://184612"
+      ]
+    },
+    {
+      "title": "The One with Ross's Step Forward",
+      "show": "Friends",
+      "season": 8,
+      "episode": 11,
+      "guids": [
+        "imdb://tt0583594",
+        "tmdb://87317",
+        "tvdb://304002"
+      ]
+    },
+    {
+      "title": "The Father, the Son, and J.C.",
+      "show": "King of the Hill",
+      "season": 6,
+      "episode": 4,
+      "guids": [
+        "imdb://tt0620312",
+        "tmdb://147904",
+        "tvdb://131949"
+      ]
+    },
+    {
+      "title": "Christmas",
+      "show": "Malcolm in the Middle",
+      "season": 3,
+      "episode": 7,
+      "guids": [
+        "imdb://tt0640302",
+        "tmdb://137309",
+        "tvdb://130222"
+      ]
+    },
+    {
+      "title": "A Complicated Plot",
+      "show": "Yes, Dear",
+      "season": 2,
+      "episode": 11,
+      "guids": [
+        "imdb://tt0751697",
+        "tvdb://83666"
+      ]
+    },
+    {
+      "title": "I Saw Daddy Hitting Santa Claus",
+      "show": "Grounded for Life",
+      "season": 2,
+      "episode": 7,
+      "guids": [
+        "imdb://tt0593134",
+        "tmdb://342236",
+        "tvdb://289465"
+      ]
+    },
+    {
+      "title": "Futurama.S04E02.1080p.WEBRip.x265-RARBG",
+      "show": "Futurama",
+      "season": 4,
+      "episode": 2,
+      "guids": [
+        "imdb://tt0584429",
+        "tmdb://1285642",
+        "tvdb://131219"
+      ]
+    },
+    {
+      "title": "There's No Creature Like Snow Creature",
+      "show": "What's New Scooby-Doo?",
+      "season": 1,
+      "episode": 1,
+      "guids": [
+        "imdb://tt0747088",
+        "tmdb://36762",
+        "tvdb://354294"
+      ]
+    },
+    {
+      "title": "Curb.Your.Enthusiasm.S03E09.1080p.WEBRip.x265-RARBG",
+      "show": "Curb Your Enthusiasm",
+      "season": 3,
+      "episode": 9,
+      "guids": [
+        "imdb://tt0551391",
+        "tmdb://324198",
+        "tvdb://186522"
+      ]
+    },
+    {
+      "title": "We Two Kings",
+      "show": "Frasier",
+      "season": 10,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0582578",
+        "tmdb://249763",
+        "tvdb://260203"
+      ]
+    },
+    {
+      "title": "The One with Christmas in Tulsa",
+      "show": "Friends",
+      "season": 9,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0583518",
+        "tmdb://87431",
+        "tvdb://304025"
+      ]
+    },
+    {
+      "title": "My Monster",
+      "show": "Scrubs",
+      "season": 2,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0696605",
+        "tmdb://6992314",
+        "tvdb://184636"
+      ]
+    },
+    {
+      "title": "The Demon in the Snow",
+      "show": "Naruto",
+      "season": 1,
+      "episode": 19,
+      "guids": [
+        "imdb://tt0873734",
+        "tmdb://908144",
+        "tvdb://296993"
+      ]
+    },
+    {
+      "title": "Day of the Snowmen",
+      "show": "Kim Possible",
+      "season": 2,
+      "episode": 14,
+      "guids": [
+        "imdb://tt0619781",
+        "tmdb://171224",
+        "tvdb://277797"
+      ]
+    },
+    {
+      "title": "A Very Possible Christmas",
+      "show": "Kim Possible",
+      "season": 2,
+      "episode": 15,
+      "guids": [
+        "imdb://tt0619768",
+        "tmdb://171225",
+        "tvdb://277802"
+      ]
+    },
+    {
+      "title": "High Holidays",
+      "show": "Frasier",
+      "season": 11,
+      "episode": 11,
+      "guids": [
+        "imdb://tt0582425",
+        "tmdb://249881",
+        "tvdb://260228"
+      ]
+    },
+    {
+      "title": "'Twas the Fight Before Christmas",
+      "show": "The Powerpuff Girls",
+      "season": 0,
+      "episode": 5,
+      "guids": [
+        "tmdb://1929542",
+        "tvdb://186392"
+      ]
+    },
+    {
+      "title": "Livin' on Reds, Vitamin C and Propane",
+      "show": "King of the Hill",
+      "season": 8,
+      "episode": 7,
+      "guids": [
+        "imdb://tt0620260",
+        "tmdb://147974",
+        "tvdb://131997"
+      ]
+    },
+    {
+      "title": "Christmas Trees",
+      "show": "Malcolm in the Middle",
+      "season": 5,
+      "episode": 7,
+      "guids": [
+        "imdb://tt0640303",
+        "tmdb://1007375",
+        "tvdb://130266"
+      ]
+    },
+    {
+      "title": "Pearl Harbor",
+      "show": "Malcolm in the Middle",
+      "season": 6,
+      "episode": 4,
+      "guids": [
+        "imdb://tt0640381",
+        "tmdb://136669",
+        "tvdb://130285"
+      ]
+    },
+    {
+      "title": "My Best Moment",
+      "show": "Scrubs",
+      "season": 4,
+      "episode": 12,
+      "guids": [
+        "imdb://tt0696550",
+        "tmdb://6992389",
+        "tvdb://184682"
+      ]
+    },
+    {
+      "title": "Ms. Wakefield",
+      "show": "King of the Hill",
+      "season": 9,
+      "episode": 2,
+      "guids": [
+        "imdb://tt0620270",
+        "tmdb://148014",
+        "tvdb://132014"
+      ]
+    },
+    {
+      "title": "Hal's Christmas Gift",
+      "show": "Malcolm in the Middle",
+      "season": 6,
+      "episode": 6,
+      "guids": [
+        "imdb://tt0640334",
+        "tmdb://136692",
+        "tvdb://130287"
+      ]
+    },
+    {
+      "title": "Let It Snow, Let It Snow, Let It Snorunt",
+      "show": "Pok\u00e9mon",
+      "season": 8,
+      "episode": 16,
+      "guids": [
+        "imdb://tt1509514",
+        "tmdb://1031603",
+        "tvdb://208702"
+      ]
+    },
+    {
+      "title": "The Spirit World: Winter Solstice (1)",
+      "show": "Avatar: The Last Airbender",
+      "season": 1,
+      "episode": 7,
+      "guids": [
+        "imdb://tt0805801",
+        "tmdb://13541",
+        "tvdb://155941"
+      ]
+    },
+    {
+      "title": "Avatar Roku: Winter Solstice (2)",
+      "show": "Avatar: The Last Airbender",
+      "season": 1,
+      "episode": 8,
+      "guids": [
+        "imdb://tt0800734",
+        "tmdb://13542",
+        "tvdb://155942"
+      ]
+    },
+    {
+      "title": "Mr. Monk and the Secret Santa",
+      "show": "Monk",
+      "season": 4,
+      "episode": 9,
+      "guids": [
+        "imdb://tt0650650",
+        "tmdb://87884",
+        "tvdb://302028"
+      ]
+    },
+    {
+      "title": "The Fright Before Christmas",
+      "show": "Danny Phantom",
+      "season": 2,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0554454",
+        "tmdb://169974",
+        "tvdb://285276"
+      ]
+    },
+    {
+      "title": "White Lie Christmas",
+      "show": "My Name Is Earl",
+      "season": 1,
+      "episode": 10,
+      "guids": [
+        "imdb://tt0654819",
+        "tmdb://170369",
+        "tvdb://303118"
+      ]
+    },
+    {
+      "title": "Mr. Monk Meets His Dad",
+      "show": "Monk",
+      "season": 5,
+      "episode": 9,
+      "guids": [
+        "imdb://tt0854560",
+        "tmdb://88134",
+        "tvdb://308905"
+      ]
+    },
+    {
+      "title": "Santa's Secret Stuff",
+      "show": "Gilmore Girls",
+      "season": 7,
+      "episode": 11,
+      "guids": [
+        "imdb://tt0901985",
+        "tmdb://331246",
+        "tvdb://314498"
+      ]
+    },
+    {
+      "title": "Mr. Monk and the Man Who Shot Santa Claus",
+      "show": "Monk",
+      "season": 6,
+      "episode": 10,
+      "guids": [
+        "imdb://tt1111043",
+        "tmdb://88166",
+        "tvdb://344922"
+      ]
+    },
+    {
+      "title": "Gus' Dad May Have Killed An Old Guy!",
+      "show": "Psych",
+      "season": 2,
+      "episode": 10,
+      "guids": [
+        "imdb://tt1154545",
+        "tmdb://66797",
+        "tvdb://344729"
+      ]
+    },
+    {
+      "title": "Bad Earl",
+      "show": "My Name Is Earl",
+      "season": 3,
+      "episode": 13,
+      "guids": [
+        "imdb://tt1031428",
+        "tmdb://170350",
+        "tvdb://347830"
+      ]
+    },
+    {
+      "title": "Christmas Joy",
+      "show": "Psych",
+      "season": 3,
+      "episode": 9,
+      "guids": [
+        "imdb://tt1189431",
+        "tmdb://66812",
+        "tvdb://410344"
+      ]
+    },
+    {
+      "title": "The Bath Item Gift Hypothesis",
+      "show": "The Big Bang Theory",
+      "season": 2,
+      "episode": 11,
+      "guids": [
+        "imdb://tt1256021",
+        "tmdb://64661",
+        "tvdb://413490"
+      ]
+    },
+    {
+      "title": "Phineas and Ferb's Christmas Vacation",
+      "show": "Phineas and Ferb",
+      "season": 2,
+      "episode": 37,
+      "guids": [
+        "imdb://tt1558064",
+        "tmdb://114954",
+        "tvdb://1386811"
+      ]
+    },
+    {
+      "title": "Christmas Scandal",
+      "show": "Parks and Recreation",
+      "season": 2,
+      "episode": 12,
+      "guids": [
+        "imdb://tt1545370",
+        "tmdb://397640",
+        "tvdb://1324741"
+      ]
+    },
+    {
+      "title": "The Maternal Congruence",
+      "show": "The Big Bang Theory",
+      "season": 3,
+      "episode": 11,
+      "guids": [
+        "imdb://tt1558530",
+        "tmdb://64684",
+        "tvdb://1309961"
+      ]
+    },
+    {
+      "title": "Kegel the Elf",
+      "show": "The League",
+      "season": 2,
+      "episode": 12,
+      "guids": [
+        "imdb://tt1794602",
+        "tmdb://755935",
+        "tvdb://3162531"
+      ]
+    },
+    {
+      "title": "The Polarizing Express",
+      "show": "Psych",
+      "season": 5,
+      "episode": 14,
+      "guids": [
+        "imdb://tt1654402",
+        "tmdb://66849",
+        "tvdb://2892851"
+      ]
+    },
+    {
+      "title": "A Very Sunny Christmas",
+      "show": "It's Always Sunny in Philadelphia",
+      "season": 6,
+      "episode": 13,
+      "guids": [
+        "imdb://tt1478620",
+        "tmdb://213117",
+        "tvdb://3358551"
+      ]
+    },
+    {
+      "title": "Real World and Shinigami! The New Year Special!",
+      "show": "Bleach",
+      "season": 14,
+      "episode": 38,
+      "guids": [
+        "imdb://tt3001542",
+        "tmdb://1517471",
+        "tvdb://2900911"
+      ]
+    },
+    {
+      "title": "A Phineas and Ferb Family Christmas",
+      "show": "Phineas and Ferb",
+      "season": 3,
+      "episode": 27,
+      "guids": [
+        "imdb://tt2186161",
+        "tmdb://115150",
+        "tvdb://4209871"
+      ]
+    },
+    {
+      "title": "Citizen Knope",
+      "show": "Parks and Recreation",
+      "season": 4,
+      "episode": 10,
+      "guids": [
+        "imdb://tt2113422",
+        "tmdb://397680",
+        "tvdb://4200377"
+      ]
+    },
+    {
+      "title": "Shinigami at War! New Year in Seireitei Special!",
+      "show": "Bleach",
+      "season": 16,
+      "episode": 13,
+      "guids": [
+        "imdb://tt3403540",
+        "tmdb://1517540",
+        "tvdb://4237845"
+      ]
+    },
+    {
+      "title": "For Your Ice Only / Happy New Year!",
+      "show": "Phineas and Ferb",
+      "season": 4,
+      "episode": 1,
+      "guids": [
+        "tmdb://115258",
+        "tvdb://4450205"
+      ]
+    },
+    {
+      "title": "The Santa Simulation",
+      "show": "The Big Bang Theory",
+      "season": 6,
+      "episode": 11,
+      "guids": [
+        "imdb://tt2559784",
+        "tmdb://64750",
+        "tvdb://4439082"
+      ]
+    },
+    {
+      "title": "Bob Rest Ye Merry Gentle-Mannequins",
+      "show": "Bob's Burgers",
+      "season": 3,
+      "episode": 9,
+      "guids": [
+        "imdb://tt2531554",
+        "tmdb://769805",
+        "tvdb://4448742"
+      ]
+    },
+    {
+      "title": "A Krampus Carol",
+      "show": "The League",
+      "season": 4,
+      "episode": 12,
+      "guids": [
+        "imdb://tt2480286",
+        "tmdb://755975",
+        "tvdb://4444878"
+      ]
+    },
+    {
+      "title": "Snowflake Day!",
+      "show": "Daniel Tiger's Neighborhood",
+      "season": 1,
+      "episode": 64,
+      "guids": [
+        "imdb://tt3550378",
+        "tmdb://967609",
+        "tvdb://4723954"
+      ]
+    },
+    {
+      "title": "The Cooper Extraction",
+      "show": "The Big Bang Theory",
+      "season": 7,
+      "episode": 11,
+      "guids": [
+        "imdb://tt3337724",
+        "tmdb://969334",
+        "tvdb://4720503"
+      ]
+    },
+    {
+      "title": "Pups Save Christmas",
+      "show": "Paw Patrol",
+      "season": 1,
+      "episode": 32,
+      "guids": [
+        "imdb://tt3367288",
+        "tmdb://943010",
+        "tvdb://4736613"
+      ]
+    },
+    {
+      "title": "Christmas in the Car",
+      "show": "Bob's Burgers",
+      "season": 4,
+      "episode": 8,
+      "guids": [
+        "imdb://tt3379840",
+        "tmdb://769824",
+        "tvdb://4618548"
+      ]
+    },
+    {
+      "title": "Anatomy Park",
+      "show": "Rick and Morty",
+      "season": 1,
+      "episode": 3,
+      "guids": [
+        "imdb://tt3333828",
+        "tmdb://973402",
+        "tvdb://4730467"
+      ]
+    },
+    {
+      "title": "Pups and the Snow Monster",
+      "show": "Paw Patrol",
+      "season": 1,
+      "episode": 12,
+      "guids": [
+        "tmdb://1532340",
+        "tvdb://4763568"
+      ]
+    },
+    {
+      "title": "Father of the Bob",
+      "show": "Bob's Burgers",
+      "season": 5,
+      "episode": 6,
+      "guids": [
+        "imdb://tt4226904",
+        "tmdb://1019294",
+        "tvdb://5044908"
+      ]
+    },
+    {
+      "title": "The Clean Room Infiltration",
+      "show": "The Big Bang Theory",
+      "season": 8,
+      "episode": 11,
+      "guids": [
+        "imdb://tt3823252",
+        "tmdb://1019131",
+        "tvdb://5049225"
+      ]
+    },
+    {
+      "title": "And Santa's Midnight Run",
+      "show": "The Librarians (2014)",
+      "season": 1,
+      "episode": 4,
+      "guids": [
+        "imdb://tt4279086",
+        "tmdb://1016887",
+        "tvdb://4914660"
+      ]
+    },
+    {
+      "title": "Pups Save the Queen Bee",
+      "show": "Paw Patrol",
+      "season": 2,
+      "episode": 23,
+      "guids": [
+        "imdb://tt4203626",
+        "tmdb://1532737",
+        "tvdb://5148166"
+      ]
+    },
+    {
+      "title": "Over the Mountain of Snow!",
+      "show": "Pok\u00e9mon",
+      "season": 16,
+      "episode": 83,
+      "guids": [
+        "imdb://tt5021108",
+        "tmdb://1133102",
+        "tvdb://5266765"
+      ]
+    },
+    {
+      "title": "Nice-Capades",
+      "show": "Bob's Burgers",
+      "season": 6,
+      "episode": 5,
+      "guids": [
+        "imdb://tt5147222",
+        "tmdb://1135187",
+        "tvdb://5373900"
+      ]
+    },
+    {
+      "title": "Pups Save a Snowboard Competition",
+      "show": "Paw Patrol",
+      "season": 2,
+      "episode": 38,
+      "guids": [
+        "tmdb://1532906",
+        "tvdb://5416040"
+      ]
+    },
+    {
+      "title": "Fresh off the Boat 02E10 The Real Santa",
+      "show": "Fresh Off the Boat",
+      "season": 2,
+      "episode": 10,
+      "guids": [
+        "imdb://tt5159444",
+        "tmdb://1145313",
+        "tvdb://5399342"
+      ]
+    },
+    {
+      "title": "The Goldbergs S03E10 A Christmas Story",
+      "show": "The Goldbergs (2013)",
+      "season": 3,
+      "episode": 10,
+      "guids": [
+        "imdb://tt5140288",
+        "tmdb://1136142",
+        "tvdb://5387583"
+      ]
+    },
+    {
+      "title": "The Last Gingerbread House on the Left",
+      "show": "Bob's Burgers",
+      "season": 7,
+      "episode": 7,
+      "guids": [
+        "imdb://tt6213826",
+        "tmdb://1243580",
+        "tvdb://5821862"
+      ]
+    },
+    {
+      "title": "Fresh off the Boat S03E08 Where Are the Giggles",
+      "show": "Fresh Off the Boat",
+      "season": 3,
+      "episode": 8,
+      "guids": [
+        "imdb://tt6233114",
+        "tmdb://1247174",
+        "tvdb://5836399"
+      ]
+    },
+    {
+      "title": "The Goldbergs S04E10 Han Ukkah Solo",
+      "show": "The Goldbergs (2013)",
+      "season": 4,
+      "episode": 10,
+      "guids": [
+        "imdb://tt6191994",
+        "tmdb://1247490",
+        "tvdb://5819927"
+      ]
+    },
+    {
+      "title": "The Holiday Summation",
+      "show": "The Big Bang Theory",
+      "season": 10,
+      "episode": 12,
+      "guids": [
+        "imdb://tt6320950",
+        "tmdb://1252065",
+        "tvdb://5864719"
+      ]
+    },
+    {
+      "title": "The Goldbergs S04E12 Snow Day",
+      "show": "The Goldbergs (2013)",
+      "season": 4,
+      "episode": 12,
+      "guids": [
+        "imdb://tt6371104",
+        "tvdb://5908185"
+      ]
+    },
+    {
+      "title": "The Bleakening (1)",
+      "show": "Bob's Burgers",
+      "season": 8,
+      "episode": 6,
+      "guids": [
+        "tmdb://1404187",
+        "tvdb://6391430"
+      ]
+    },
+    {
+      "title": "Fresh off the Boat S04E10 Do You Hear What I Hear",
+      "show": "Fresh Off the Boat",
+      "season": 4,
+      "episode": 10,
+      "guids": [
+        "imdb://tt7620352",
+        "tmdb://1404902",
+        "tvdb://6412715"
+      ]
+    },
+    {
+      "title": "The Goldbergs S05E10 We Didn't Start the Fire",
+      "show": "The Goldbergs (2013)",
+      "season": 5,
+      "episode": 10,
+      "guids": [
+        "imdb://tt7448928",
+        "tmdb://1405308",
+        "tvdb://6432669"
+      ]
+    },
+    {
+      "title": "The Celebration Reverberation",
+      "show": "The Big Bang Theory",
+      "season": 11,
+      "episode": 11,
+      "guids": [
+        "imdb://tt6674476",
+        "tmdb://1400067",
+        "tvdb://6420024"
+      ]
+    },
+    {
+      "title": "And the Christmas Thief",
+      "show": "The Librarians (2014)",
+      "season": 4,
+      "episode": 3,
+      "guids": [
+        "imdb://tt6998566",
+        "tmdb://1404024",
+        "tvdb://6096248"
+      ]
+    },
+    {
+      "title": "Better Off Sled",
+      "show": "Bob's Burgers",
+      "season": 9,
+      "episode": 10,
+      "guids": [
+        "imdb://tt8651770",
+        "tmdb://1613949",
+        "tvdb://6904607"
+      ]
+    },
+    {
+      "title": "The Goldbergs S06E10 Yippee Ki Yay Melon Farmer",
+      "show": "The Goldbergs (2013)",
+      "season": 6,
+      "episode": 10,
+      "guids": [
+        "imdb://tt9187474",
+        "tmdb://1623701",
+        "tvdb://6889425"
+      ]
+    },
+    {
+      "title": "Fresh off the Boat S05E08 Cousin Eddie",
+      "show": "Fresh Off the Boat",
+      "season": 5,
+      "episode": 8,
+      "guids": [
+        "imdb://tt9188068",
+        "tmdb://1623697",
+        "tvdb://6890633"
+      ]
+    },
+    {
+      "title": "Verandah Santa",
+      "show": "Bluey (2018)",
+      "season": 1,
+      "episode": 52,
+      "guids": [
+        "imdb://tt12587990",
+        "tmdb://4121335",
+        "tvdb://7432609"
+      ]
+    },
+    {
+      "title": "Have Yourself a Maily Linda Christmas",
+      "show": "Bob's Burgers",
+      "season": 10,
+      "episode": 10,
+      "guids": [
+        "imdb://tt11282118",
+        "tmdb://1983492",
+        "tvdb://7463960"
+      ]
+    },
+    {
+      "title": "A Snow Day for Searching!",
+      "show": "Pok\u00e9mon",
+      "season": 19,
+      "episode": 15,
+      "guids": [
+        "imdb://tt12009294",
+        "tmdb://2171787",
+        "tvdb://7594622"
+      ]
+    },
+    {
+      "title": "Pups Save a Bah Humdinger",
+      "show": "Paw Patrol",
+      "season": 7,
+      "episode": 31,
+      "guids": [
+        "imdb://tt13353234",
+        "tmdb://2555647",
+        "tvdb://8222998"
+      ]
+    },
+    {
+      "title": "Christmas Swim",
+      "show": "Bluey (2018)",
+      "season": 2,
+      "episode": 51,
+      "guids": [
+        "imdb://tt13509874",
+        "tmdb://2546303",
+        "tvdb://8062307"
+      ]
+    },
+    {
+      "title": "The Goldbergs S08E07 Hanukkah on the Seas",
+      "show": "The Goldbergs (2013)",
+      "season": 8,
+      "episode": 7,
+      "guids": [
+        "imdb://tt13409538",
+        "tmdb://2541248",
+        "tvdb://8038351"
+      ]
+    },
+    {
+      "title": "Yachty or Nice",
+      "show": "Bob's Burgers",
+      "season": 11,
+      "episode": 10,
+      "guids": [
+        "imdb://tt13502578",
+        "tmdb://2518986",
+        "tvdb://8056024"
+      ]
+    },
+    {
+      "title": "Pups Save a Runaway Rooster",
+      "show": "Paw Patrol",
+      "season": 8,
+      "episode": 1,
+      "guids": [
+        "imdb://tt13754242",
+        "tmdb://2945703",
+        "tvdb://8434000"
+      ]
+    },
+    {
+      "title": "Have a Merry Christmas!",
+      "show": "My Hero Academia",
+      "season": 5,
+      "episode": 13,
+      "guids": [
+        "imdb://tt14881664",
+        "tmdb://2846955",
+        "tvdb://8327241"
+      ]
+    },
+    {
+      "title": "Carol of the Bells",
+      "show": "Ted Lasso",
+      "season": 2,
+      "episode": 4,
+      "guids": [
+        "imdb://tt14968638",
+        "tmdb://3089818",
+        "tvdb://8554003"
+      ]
+    },
+    {
+      "title": "Gene's Christmas Break",
+      "show": "Bob's Burgers",
+      "season": 12,
+      "episode": 10,
+      "guids": [
+        "imdb://tt16091568",
+        "tmdb://3252955",
+        "tvdb://8859614"
+      ]
+    },
+    {
+      "title": "The Neighborhood Snowstorm",
+      "show": "Daniel Tiger's Neighborhood",
+      "season": 5,
+      "episode": 26,
+      "guids": [
+        "imdb://tt16271802",
+        "tmdb://3447979",
+        "tvdb://8937987"
+      ]
+    },
+    {
+      "title": "A Parting in the Snow",
+      "show": "The Rising of the Shield Hero",
+      "season": 2,
+      "episode": 8,
+      "guids": [
+        "imdb://tt20423462",
+        "tmdb://3603453",
+        "tvdb://9061387"
+      ]
+    },
+    {
+      "title": "Holidays on Ice",
+      "show": "Batwheels",
+      "season": 1,
+      "episode": 17,
+      "guids": [
+        "imdb://tt23864540",
+        "tmdb://4088827",
+        "tvdb://9479852"
+      ]
+    },
+    {
+      "title": "The Plight Before Christmas",
+      "show": "Bob's Burgers",
+      "season": 13,
+      "episode": 10,
+      "guids": [
+        "imdb://tt23708680",
+        "tmdb://4057782",
+        "tvdb://9456820"
+      ]
+    },
+    {
+      "title": "The Christmas Spirit (1)",
+      "show": "Ghosts (US)",
+      "season": 2,
+      "episode": 9,
+      "guids": [
+        "imdb://tt21966672",
+        "tmdb://4051789",
+        "tvdb://9462212"
+      ]
+    },
+    {
+      "title": "The Christmas Spirit (2)",
+      "show": "Ghosts (US)",
+      "season": 2,
+      "episode": 10,
+      "guids": [
+        "imdb://tt23950672",
+        "tmdb://4054447",
+        "tvdb://9468859"
+      ]
+    },
+    {
+      "title": "I Know What You Did Next Xmas",
+      "show": "Futurama",
+      "season": 8,
+      "episode": 6,
+      "guids": [
+        "imdb://tt21814940",
+        "tmdb://4413388",
+        "tvdb://9326359"
+      ]
+    },
+    {
+      "title": "Winter in the Northern Lands",
+      "show": "Frieren: Beyond Journey's End",
+      "season": 1,
+      "episode": 11,
+      "guids": [
+        "imdb://tt29359488",
+        "tmdb://4698547",
+        "tvdb://9993746"
+      ]
+    },
+    {
+      "title": "The Nightmare 2 Days Before Christmas",
+      "show": "Bob's Burgers",
+      "season": 14,
+      "episode": 10,
+      "guids": [
+        "imdb://tt29804427",
+        "tmdb://4898493",
+        "tvdb://10171293"
+      ]
+    },
+    {
+      "title": "A Jr. Patrollers' Christmas",
+      "show": "Paw Patrol",
+      "season": 11,
+      "episode": 25,
+      "guids": [
+        "imdb://tt34816679",
+        "tmdb://5651083",
+        "tvdb://10837028"
+      ]
+    },
+    {
+      "title": "The Great Christmas Caper",
+      "show": "Batwheels",
+      "season": 2,
+      "episode": 21,
+      "guids": [
+        "imdb://tt34917540",
+        "tvdb://10847593"
+      ]
+    },
+    {
+      "title": "Dog Christmas Day After Afternoon",
+      "show": "Bob's Burgers",
+      "season": 15,
+      "episode": 9,
+      "guids": [
+        "imdb://tt34791042",
+        "tmdb://5783299",
+        "tvdb://10836508"
+      ]
+    },
+    {
+      "title": "A Very Arondekar Christmas (1)",
+      "show": "Ghosts (US)",
+      "season": 4,
+      "episode": 8,
+      "guids": [
+        "imdb://tt33528718",
+        "tmdb://5727959",
+        "tvdb://10768671"
+      ]
+    },
+    {
+      "title": "A Very Arondekar Christmas (2)",
+      "show": "Ghosts (US)",
+      "season": 4,
+      "episode": 9,
+      "guids": [
+        "imdb://tt33528719",
+        "tmdb://5727962",
+        "tvdb://10768672"
+      ]
+    },
+    {
+      "title": "It's a Stunterful Life [Christmas]",
+      "show": "Bob's Burgers",
+      "season": 16,
+      "episode": 9,
+      "guids": [
+        "imdb://tt36431669",
+        "tmdb://6632785",
+        "tvdb://11381115"
+      ]
+    },
+    {
+      "title": "It\u2019s A Wonderful Christmas Carol (1)",
+      "show": "Ghosts (US)",
+      "season": 5,
+      "episode": 9,
+      "guids": [
+        "imdb://tt38689242",
+        "tmdb://6625625",
+        "tvdb://11401560"
+      ]
+    },
+    {
+      "title": "It\u2019s A Wonderful Christmas Carol (2)",
+      "show": "Ghosts (US)",
+      "season": 5,
+      "episode": 10,
+      "guids": [
+        "imdb://tt38689243",
+        "tmdb://6625626",
+        "tvdb://11401561"
+      ]
+    },
+    {
+      "title": "The Demon in the Snow",
+      "show": "Fallout",
+      "season": 2,
+      "episode": 4,
+      "guids": [
+        "imdb://tt36758868",
+        "tmdb://6468135",
+        "tvdb://11296173"
+      ]
+    },
+    {
+      "title": "Mac and Dennis Tear Their ACLs",
+      "show": "It's Always Sunny in Philadelphia",
+      "season": 18,
+      "episode": 8,
+      "guids": [
+        "imdb://tt43679379",
+        "tmdb://7648177",
+        "tvdb://11928696"
+      ]
+    }
+  ]
+}

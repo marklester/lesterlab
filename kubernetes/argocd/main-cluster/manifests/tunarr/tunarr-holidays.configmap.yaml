@@ -6,8 +6,8 @@ metadata:
 data:
   holidays.mjs: |
     import assert from 'node:assert/strict';
-    import { createHash } from 'node:crypto';
     import { readFileSync } from 'node:fs';
+    import { buildDaytimeLineup, auditDaytime, schedulerVersion } from './daytime.mjs';
 
     const settings = process.env.HOLIDAYS_CONFIG
       ? JSON.parse(readFileSync(process.env.HOLIDAYS_CONFIG, 'utf8')) : {};
@@ -35,12 +35,6 @@ data:
       return 'Sitcoms';
     }
 
-    function dailyId(date, collectionId, filter = null) {
-      const key = `${settings.channelName || channelId}:${date}:${collectionId}`;
-      const hex = createHash('sha256').update(settings.allowedMovieRatings ? `${key}:${JSON.stringify(filter)}` : key).digest('hex');
-      return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
-    }
-
     function offsetMinutes(now) {
       const offsetName = new Intl.DateTimeFormat('en-US', {
         timeZone: zone, timeZoneName: 'longOffset',
@@ -55,21 +49,6 @@ data:
       let result = utc;
       for (let i = 0; i < 3; i++) result = utc + offsetMinutes(new Date(result)) * 60000;
       return result;
-    }
-
-    function scheduleFor(collection, date, now, movieCollection = null) {
-      const slot = (item, weight) => ({
-        type: 'smart-collection', smartCollectionId: item.uuid,
-        durationSpec: { type: 'dynamic', programCount: 1 },
-        cooldownMs: 0, weight, order: 'shuffle', direction: 'asc',
-        id: dailyId(date, item.uuid, item.filter), rerunOverflow: 'flex',
-      });
-      return {
-        type: 'random', flexPreference: 'end', randomDistribution: 'none',
-        maxDays: 7, padMs: 1, padStyle: 'episode',
-        timeZoneOffset: offsetMinutes(now),
-        slots: movieCollection ? [slot(collection, 3), slot(movieCollection, 1)] : [slot(collection, 1)],
-      };
     }
 
     async function api(path, method = 'GET', body) {
@@ -147,17 +126,27 @@ data:
       return api('/smart_collections');
     }
 
+    async function collectionPrograms(collection) {
+      const programs = [];
+      let page = 0;
+      while (true) {
+        const result = await api('/programs/search', 'POST', {
+          query: { query: null, filter: collection.filter, sort: [{ field: 'title', direction: 'asc' }] },
+          page, limit: 20, expandParents: true,
+        });
+        programs.push(...result.results.filter(p => ['movie', 'episode'].includes(p.type) && p.state === 'ok'));
+        if (++page >= result.totalPages) break;
+      }
+      return programs;
+    }
+
     async function main() {
       const now = new Date();
       const date = localDate(now);
       let collections = await api('/smart_collections');
-      if (!process.argv.includes('--plan')) collections = await ensureKidsCollections(collections);
+      if (!process.argv.includes('--plan') && !process.argv.includes('--preview-all')) collections = await ensureKidsCollections(collections);
       const desiredName = settings.collections?.[category(date)] || category(date);
       const collection = collections.find(c => c.name === desiredName);
-      if (process.argv.includes('--plan') && settings.allowedRatings) {
-        console.log(JSON.stringify({ action: 'kids-plan', channelName, channelNumber, category: desiredName, settings }));
-        return;
-      }
       assert(collection?.filter, `Missing smart collection ${category(date)}`);
       assert(collection.filterString?.includes(sourceId), 'Collection is not scoped to Plex In Cluster');
       const movieCollection = settings.movieCollections?.[category(date)]
@@ -191,53 +180,62 @@ data:
         if (process.argv.includes('--plan')) return;
         channel = await api('/channels', 'POST', payload);
       }
-      const schedule = scheduleFor(collection, date, now, movieCollection);
-      if (process.argv.includes('--plan')) {
-        console.log(JSON.stringify({ action: 'schedule-plan', channel: channel.id, category: collection.name, schedule }));
-        return;
+      const seasons = process.argv.includes('--preview-all')
+        ? ['Sitcoms', 'Summer', 'Back to School', 'Halloween', 'Thanksgiving', 'Christmas']
+        : [category(date)];
+      for (const season of seasons) {
+        const name = settings.collections?.[season] || season;
+        const selected = collections.find(c => c.name === name);
+        assert(selected?.filter, `Missing collection ${name}`);
+        const movie = settings.movieCollections?.[season]
+          ? collections.find(c => c.name === `${name} Movies`) : null;
+        assert(!settings.movieCollections?.[season] || movie?.filter, `Missing movie collection ${name}`);
+        const pool = await collectionPrograms(selected);
+        if (movie) pool.push(...await collectionPrograms(movie));
+        checkProgramming({ programs: Object.fromEntries(pool.map(p => [p.uuid, p])) }, season);
+        const plan = buildDaytimeLineup(pool, date, channelName, 7, settings.allowedRatings ? 3 : 7);
+        const summary = {
+          version: schedulerVersion, channel: channel.number, category: name, date,
+          uniquePrograms: plan.programs.length,
+          movies: plan.programs.filter(p => p.type === 'movie').length,
+          lineupEntries: plan.lineup.length,
+          daytimeRepeats: plan.audit.duplicates.length,
+          daytimePrograms: plan.audit.days,
+        };
+        console.log(JSON.stringify({ action: 'daytime-preview', ...summary }));
+        // Christmas has enough unique content for the full daytime window.
+        // Other sparse seasonal pools report unavoidable repeats explicitly.
+        if (season === 'Christmas') assert.equal(plan.audit.duplicates.length, 0, 'Daytime Christmas repeats');
+        if (process.argv.includes('--preview-all')) continue;
+        const payload = { type: 'manual', append: false, lineup: plan.lineup };
+        if (process.argv.includes('--plan')) {
+          console.log(JSON.stringify({ action: 'schedule-plan', startTime: plan.startTime, payload }));
+          return;
+        }
+        const existing = await api(`/channels/${channel.id}/programming?offset=0&limit=10000`);
+        const matches = existing.lineup?.length === plan.lineup.length &&
+          existing.lineup.every((p, i) => p.id === plan.lineup[i].id && p.duration === plan.lineup[i].duration);
+        if (!existing.schedule && channel.startTime === plan.startTime && matches) {
+          console.log(JSON.stringify({ action: 'unchanged', ...summary }));
+          return;
+        }
+        if (existing.schedule) await api(`/channels/${channel.id}/schedule`, 'DELETE');
+        if (channel.startTime !== plan.startTime) {
+          const properties = await api(`/channels/${channel.id}`);
+          await api(`/channels/${channel.id}`, 'PUT', { ...properties, startTime: plan.startTime });
+        }
+        await api(`/channels/${channel.id}/programming`, 'POST', payload);
+        const saved = await api(`/channels/${channel.id}/programming?offset=0&limit=10000`);
+        assert(!saved.schedule, 'Old slot schedule is still active');
+        assert.equal(saved.totalPrograms, plan.lineup.length);
+        assert.deepEqual(saved.lineup.map(p => p.id), plan.lineup.map(p => p.id));
+        const savedPrograms = new Map(Object.entries(saved.programs).map(([id, p]) => [id, p.program || p]));
+        const audit = auditDaytime(saved.lineup, savedPrograms, plan.startTime);
+        assert.deepEqual(audit, plan.audit);
+        console.log(JSON.stringify({ action: 'scheduled', ...summary }));
       }
-      const existing = await api(`/channels/${channel.id}/programming?offset=0&limit=1`);
-      const savedSlots = existing.schedule?.slots || [];
-      if (!process.argv.includes('--preview-all') && savedSlots.length === schedule.slots.length &&
-          savedSlots.every((slot, i) => slot.id === schedule.slots[i].id &&
-            slot.smartCollectionId === schedule.slots[i].smartCollectionId) && existing.totalPrograms > 0) {
-        console.log(JSON.stringify({ action: 'unchanged', channel: channel.number, category: collection.name, date }));
-        return;
-      }
-      // Anchor previews and the saved lineup to local midnight, avoiding a blank
-      // first day when a station is created or recovered after midnight.
-      if (channel.startTime !== midnight(date)) {
-        const properties = await api(`/channels/${channel.id}`);
-        channel = await api(`/channels/${channel.id}`, 'PUT', { ...properties, startTime: midnight(date) });
-      }
-      const previewCollections = process.argv.includes('--preview-all')
-        ? ['Sitcoms', 'Summer', 'Back to School', 'Halloween', 'Thanksgiving', 'Christmas'].map(season => {
-          const c = collections.find(c => c.name === (settings.collections?.[season] || season));
-          assert(c?.filter, `Missing collection ${season}`);
-          const movie = settings.movieCollections?.[season]
-            ? collections.find(item => item.name === `${c.name} Movies`) : null;
-          if (settings.movieCollections?.[season]) {
-            assert(movie?.filter, `Missing movie collection for ${season}`);
-            assert(movie.filterString?.includes(settings.movieCollections[season]),
-              `Wrong movie collection tag for ${season}`);
-          }
-          return { season, collection: c, movie };
-        }) : [{ season: category(date), collection, movie: movieCollection }];
-      for (const { season, collection: c, movie } of previewCollections) {
-        const previewSchedule = { ...scheduleFor(c, date, now, movie), maxDays: 1 };
-        const preview = await api(`/channels/${channel.id}/schedule-slots`, 'POST', { schedule: previewSchedule });
-        console.log(JSON.stringify({ action: 'preview', category: c.name, ...checkProgramming(preview, season) }));
-      }
-      if (process.argv.includes('--preview-all')) return;
-      const result = await api(`/channels/${channel.id}/programming`, 'POST', {
-        type: 'random', programs: [], schedule,
-      });
-      const count = checkProgramming(result, category(date));
-      const saved = await api(`/channels/${channel.id}/programming?offset=0&limit=1`);
-      assert.deepEqual(saved.schedule?.slots?.map(slot => slot.smartCollectionId),
-        schedule.slots.map(slot => slot.smartCollectionId));
-      console.log(JSON.stringify({ action: 'scheduled', channel: channel.number, id: channel.id, category: collection.name, date, ...count, lineupEntries: saved.totalPrograms }));
     }
+
 
     if (process.argv.includes('--self-test')) {
       for (const year of [2024, 2026, 2027]) {
@@ -253,16 +251,130 @@ data:
       assert.equal(category(localDate(new Date('2026-09-15T04:00:00Z'))), 'Halloween');
       assert.equal(category(localDate(new Date('2027-01-01T04:59:59Z'))), 'Christmas');
       assert.equal(category(localDate(new Date('2027-01-01T05:00:00Z'))), 'Sitcoms');
-      const sample = { uuid: channelId, filter: null };
-      assert.equal(scheduleFor(sample, '2026-07-01', new Date('2026-07-01T12:00:00Z')).timeZoneOffset, 240);
-      assert.equal(scheduleFor(sample, '2026-01-01', new Date('2026-01-01T12:00:00Z')).timeZoneOffset, 300);
-      assert.equal(scheduleFor(sample, '2026-11-01', new Date('2026-11-01T05:59:59Z')).timeZoneOffset, 240);
-      assert.equal(scheduleFor(sample, '2026-11-01', new Date('2026-11-01T06:00:00Z')).timeZoneOffset, 300);
+      assert.equal(offsetMinutes(new Date('2026-07-01T12:00:00Z')), 240);
+      assert.equal(offsetMinutes(new Date('2026-01-01T12:00:00Z')), 300);
+      assert.equal(offsetMinutes(new Date('2026-11-01T05:59:59Z')), 240);
+      assert.equal(offsetMinutes(new Date('2026-11-01T06:00:00Z')), 300);
       assert.equal(new Date(midnight('2026-11-01')).toISOString(), '2026-11-01T04:00:00.000Z');
       assert.equal(new Date(midnight('2026-03-08')).toISOString(), '2026-03-08T05:00:00.000Z');
       console.log('Passed calendar boundary, leap year, Eastern midnight, and DST checks');
     } else {
       await main();
+    }
+  daytime.mjs: |
+    import assert from 'node:assert/strict';
+    import { createHash } from 'node:crypto';
+
+    export const schedulerVersion = 'daytime-v1';
+    const zone = 'America/New_York';
+    const hour = 3600000;
+    export function localDate(time) {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+        timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
+      }).formatToParts(new Date(time)).map(p => [p.type, p.value]));
+      return `${parts.year}-${parts.month}-${parts.day}`;
+    }
+    export function addDays(date, days) {
+      return new Date(Date.parse(`${date}T12:00:00Z`) + days * 24 * hour).toISOString().slice(0, 10);
+    }
+    export function localHour(date, h) {
+      const target = Date.parse(`${date}T00:00:00Z`) + h * hour;
+      let time = target;
+      for (let i = 0; i < 3; i++) {
+        const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+          timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+        }).formatToParts(new Date(time)).map(p => [p.type, p.value]));
+        const wall = Date.parse(`${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}Z`);
+        time += target - wall;
+      }
+      return time;
+    }
+    function contentKey(p) {
+      return p.type === 'movie' ? `movie:${p.title}:${p.year}`
+        : `episode:${p.show?.uuid || p.show?.title}:${p.seasonNumber}:${p.episodeNumber}:${p.title}`;
+    }
+    function showKey(p) { return p.show?.uuid || p.show?.title || p.uuid; }
+    function rank(seed, key) { return createHash('sha256').update(`${seed}:${key}`).digest('hex'); }
+
+    export function auditDaytime(lineup, programs, startTime, days = 7) {
+      const dates = Array.from({ length: days }, (_, i) => addDays(localDate(startTime), i));
+      const seen = new Map(dates.map(d => [d, new Set()]));
+      const duplicates = [];
+      let time = startTime;
+      for (const entry of lineup) {
+        const p = programs.get(entry.id);
+        assert(p, `Missing program ${entry.id}`);
+        assert(entry.duration > 0 && entry.type === 'content', 'Expected uninterrupted playable content');
+        for (const date of dates) {
+          if (time < localHour(date, 21) && time + entry.duration > localHour(date, 7)) {
+            const key = contentKey(p);
+            if (seen.get(date).has(key)) duplicates.push({ date, title: p.title });
+            seen.get(date).add(key);
+          }
+        }
+        time += entry.duration;
+      }
+      return { duplicates, days: Object.fromEntries(dates.map(d => [d, seen.get(d).size])) };
+    }
+
+    export function buildDaytimeLineup(input, date, seed, days = 7, episodesPerMovie = 3) {
+      const programs = [...new Map(input.filter(p => ['movie', 'episode'].includes(p.type)
+        && p.state === 'ok' && p.duration > 0).map(p => [contentKey(p), p])).values()];
+      assert(programs.length, 'No playable programs');
+      // Overnight repeats do not consume the next day's daytime rotation.
+      const windows = Array.from({ length: days + 1 }, (_, i) => {
+        const d = addDays(date, i);
+        return { date: d, start: localHour(d, 7), end: localHour(d, 21), seen: new Set() };
+      });
+      const lastDaytime = new Map();
+      const lastAny = new Map();
+      const lastShow = new Map();
+      const ranks = new Map(programs.map(p => [p.uuid, rank(`${seed}:${date}`, contentKey(p))]));
+      const lineup = [];
+      const shortages = [];
+      let time = localHour(date, 0);
+      const stop = localHour(addDays(date, days), 0);
+      let episodeRun = 0;
+      let sequence = 0;
+      while (time < stop) {
+        const overlaps = p => windows.filter(w => time < w.end && time + p.duration > w.start);
+        const available = programs.filter(p => overlaps(p).every(w => !w.seen.has(contentKey(p))));
+        // A sparse seasonal collection cannot fill 14 hours without repeats.
+        // Use the least-recent item only when no unique content remains and report it.
+        const pool = available.length ? available : programs;
+        const preferredType = episodeRun >= episodesPerMovie ? 'movie' : 'episode';
+        const preferred = pool.filter(p => p.type === preferredType);
+        const candidates = preferred.length ? preferred : pool;
+        const score = p => {
+          const day = overlaps(p).length > 0;
+          const key = contentKey(p);
+          return [
+            p.type === 'episode' ? (lastShow.get(showKey(p)) ?? -1) : -1,
+            (day ? lastDaytime : lastAny).get(key) ?? -1,
+            ranks.get(p.uuid),
+          ];
+        };
+        candidates.sort((a, b) => {
+          const aa = score(a), bb = score(b);
+          return aa[0] - bb[0] || aa[1] - bb[1] || aa[2].localeCompare(bb[2]);
+        });
+        const p = candidates[0];
+        const key = contentKey(p);
+        for (const w of overlaps(p)) {
+          if (w.seen.has(key)) shortages.push({ date: w.date, title: p.title });
+          w.seen.add(key);
+          lastDaytime.set(key, sequence);
+        }
+        lastAny.set(key, sequence);
+        if (p.type === 'episode') { lastShow.set(showKey(p), sequence); episodeRun++; }
+        else episodeRun = 0;
+        lineup.push({ type: 'content', id: p.uuid, duration: p.duration });
+        time += p.duration;
+        sequence++;
+      }
+      const audit = auditDaytime(lineup, new Map(programs.map(p => [p.uuid, p])), localHour(date, 0), days);
+      return { lineup, programs, shortages, audit, startTime: localHour(date, 0), duration: time - localHour(date, 0) };
     }
   kids.json: |
     {

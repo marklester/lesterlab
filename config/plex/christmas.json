@@ -1,0 +1,134 @@
+{
+  "library": "Movies",
+  "collection": "Christmas",
+  "members": [
+    {
+      "title": "It's a Wonderful Life",
+      "year": 1946,
+      "guids": [
+        "imdb://tt0038650",
+        "tmdb://1585"
+      ]
+    },
+    {
+      "title": "How the Grinch Stole Christmas! - The Ultimate Edition",
+      "year": 1966,
+      "guids": [
+        "imdb://tt0060345",
+        "tmdb://13377"
+      ]
+    },
+    {
+      "title": "A Christmas Story",
+      "year": 1983,
+      "guids": [
+        "imdb://tt0085334",
+        "tmdb://850"
+      ]
+    },
+    {
+      "title": "Lethal Weapon",
+      "year": 1987,
+      "guids": [
+        "imdb://tt0093409",
+        "tmdb://941"
+      ]
+    },
+    {
+      "title": "Die Hard",
+      "year": 1988,
+      "guids": [
+        "imdb://tt0095016",
+        "tmdb://562"
+      ]
+    },
+    {
+      "title": "Christmas Vacation",
+      "year": 1989,
+      "guids": [
+        "imdb://tt0097958",
+        "tmdb://5825"
+      ]
+    },
+    {
+      "title": "Die Hard 2",
+      "year": 1990,
+      "guids": [
+        "imdb://tt0099423",
+        "tmdb://1573"
+      ]
+    },
+    {
+      "title": "Home Alone",
+      "year": 1990,
+      "guids": [
+        "imdb://tt0099785",
+        "tmdb://771"
+      ]
+    },
+    {
+      "title": "Home Alone 2: Lost in New York",
+      "year": 1992,
+      "guids": [
+        "imdb://tt0104431",
+        "tmdb://772"
+      ]
+    },
+    {
+      "title": "The Santa Clause",
+      "year": 1994,
+      "guids": [
+        "imdb://tt0111070",
+        "tmdb://11395"
+      ]
+    },
+    {
+      "title": "How the Grinch Stole Christmas",
+      "year": 2000,
+      "guids": [
+        "imdb://tt0170016",
+        "tmdb://8871"
+      ]
+    },
+    {
+      "title": "Catch Me If You Can",
+      "year": 2002,
+      "guids": [
+        "imdb://tt0264464",
+        "tmdb://640"
+      ]
+    },
+    {
+      "title": "Elf",
+      "year": 2003,
+      "guids": [
+        "imdb://tt0319343",
+        "tmdb://10719"
+      ]
+    },
+    {
+      "title": "Iron Man 3",
+      "year": 2013,
+      "guids": [
+        "imdb://tt1300854",
+        "tmdb://68721"
+      ]
+    },
+    {
+      "title": "Spirited",
+      "year": 2022,
+      "guids": [
+        "imdb://tt10999120",
+        "tmdb://632856"
+      ]
+    },
+    {
+      "title": "Ebenezer",
+      "year": 2026,
+      "guids": [
+        "imdb://tt38773219",
+        "tmdb://1567605"
+      ]
+    }
+  ]
+}
