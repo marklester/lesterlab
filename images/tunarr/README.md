@@ -4,6 +4,9 @@ Original channel icons exported from Tunarr. `channels.json` records each
 channel's UUID, number, name, icon settings, original upload URL, local image
 filename, and SHA-256 checksum. Sitcoms and Sitcoms 2 share `sitcoms.png`.
 
+Channel 16's `holiday-movies.png` is an original generated icon. Its final
+prompt and generation method are recorded in `holiday-movies.prompt.md`.
+
 Tunarr uses public URLs with this format:
 
 ```text

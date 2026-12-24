@@ -210,5 +210,21 @@
       "duration": 0,
       "position": "bottom-right"
     }
+  },
+  {
+    "id": "6d132403-1f92-4ff5-9073-4e8aea0c1e79",
+    "number": 16,
+    "name": "Holiday Movies",
+    "file": "holiday-movies.png",
+    "sourceUrl": "https://raw.githubusercontent.com/marklester/lesterlab/master/images/tunarr/holiday-movies.png",
+    "sha256": "6a2a8df3edb6aa2202ba120319d594f763ea53e539e8f69ab4d154940c01ccf4",
+    "generatedBy": "OpenAI image_gen built-in tool",
+    "promptFile": "holiday-movies.prompt.md",
+    "icon": {
+      "path": "https://raw.githubusercontent.com/marklester/lesterlab/master/images/tunarr/holiday-movies.png",
+      "width": 250,
+      "duration": 0,
+      "position": "bottom-right"
+    }
   }
 ]

@@ -506,9 +506,9 @@ data:
     {
       "channelName": "Holiday Movies",
       "channelNumber": 16,
-      "channelId": "11ff9cdb-6a14-41f5-8864-5a490bc736cb",
+      "channelId": "6d132403-1f92-4ff5-9073-4e8aea0c1e79",
       "movieOnly": true,
-      "icon": "https://raw.githubusercontent.com/marklester/lesterlab/master/images/tunarr/holidays.png",
+      "icon": "https://raw.githubusercontent.com/marklester/lesterlab/master/images/tunarr/holiday-movies.png",
       "movieTags": {
         "Summer": "Summer Movies",
         "Halloween": "Halloween",
